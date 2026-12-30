@@ -435,6 +435,180 @@
   @media (prefers-reduced-motion: reduce){
     .btn:hover,.tool-card:hover{transform:none}
   }
+
+  /* ---------- app-style colorful header, tiles & themes ---------- */
+  :root{--grad-a:#2a4cab; --grad-b:#17306e; --grad-c:#0d5c63}
+  html[data-theme="green"]{
+    --bg:#ecf5f0; --brand:#0a6b4f; --brand-soft:#d7efe3; --accent:#96660a; --accent-soft:#fdf3d7;
+    --line:#cfe3d8; --ring:rgba(10,107,79,.20);
+    --hero-a:#052e22; --hero-b:#0b5c46; --grad-a:#0f7a5c; --grad-b:#084c3a; --grad-c:#8a6d1f;
+    --gold:#f2c14e; --footer-bg:#052e22;
+  }
+  html[data-theme="purple"]{
+    --bg:#f1eef9; --brand:#6d28d9; --brand-soft:#e7defb; --accent:#a21c6b; --accent-soft:#fbe4f1;
+    --line:#ddd2f2; --ring:rgba(109,40,217,.20);
+    --hero-a:#1e0f3d; --hero-b:#4c1d95; --grad-a:#7c3aed; --grad-b:#4c1d95; --grad-c:#9333ea;
+    --gold:#f0b429; --footer-bg:#1e0f3d;
+  }
+  html[data-theme="sunset"]{
+    --bg:#fdf0ea; --brand:#c2410c; --brand-soft:#fde3d3; --accent:#be185d; --accent-soft:#fbe0ec;
+    --line:#f2d7c9; --ring:rgba(194,65,12,.20);
+    --hero-a:#38101f; --hero-b:#9a3412; --grad-a:#ea580c; --grad-b:#9a3412; --grad-c:#be185d;
+    --gold:#ffb703; --footer-bg:#38101f;
+  }
+  @media (prefers-color-scheme: dark){
+    html[data-theme="green"]{
+      --bg:#07140f; --surface:#0f2119; --surface2:#163024; --muted:#a7c9b8;
+      --brand:#5fd8b0; --brand-ink:#052e22; --brand-soft:#123a2c;
+      --accent:#f2c14e; --accent-soft:#3a2f10; --line:#1f4232; --ring:rgba(95,216,176,.26);
+    }
+    html[data-theme="purple"]{
+      --bg:#120a24; --surface:#1d1238; --surface2:#281a4a; --muted:#c2b3e6;
+      --brand:#c4a6ff; --brand-ink:#1e0f3d; --brand-soft:#32204f;
+      --accent:#f49ac1; --accent-soft:#3d1630; --line:#37255e; --ring:rgba(196,166,255,.26);
+    }
+    html[data-theme="sunset"]{
+      --bg:#1a0b10; --surface:#2a1218; --surface2:#3a1a20; --muted:#e0b8ae;
+      --brand:#ffb08a; --brand-ink:#38101f; --brand-soft:#472016;
+      --accent:#f49ac1; --accent-soft:#3d1630; --line:#4a262c; --ring:rgba(255,176,138,.26);
+    }
+  }
+
+  .topbar{
+    background:linear-gradient(90deg,var(--hero-a),var(--hero-b) 62%,var(--grad-c) 135%);
+    -webkit-backdrop-filter:none; backdrop-filter:none;
+    border-bottom:4px solid var(--gold);
+    box-shadow:0 10px 28px rgba(10,23,63,.30);
+  }
+  .topbar-in{padding:10px 0; gap:12px}
+  .brand{
+    color:#fff; background:rgba(255,255,255,.09);
+    border:1px solid rgba(255,255,255,.28); border-radius:16px;
+    padding:5px 16px 5px 12px; padding-inline:12px 16px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.18);
+  }
+  .brand .mark{
+    background:linear-gradient(140deg,#ffd166,var(--gold)); color:#2a1d00;
+    box-shadow:0 6px 14px rgba(0,0,0,.28), inset 0 0 0 1px rgba(255,255,255,.35);
+  }
+  .nav{gap:10px}
+  .nav a{
+    color:#fff; font-weight:700; gap:9px; min-height:50px;
+    padding:6px 20px; border-radius:16px; border:1px solid rgba(255,255,255,.30);
+    box-shadow:0 8px 18px rgba(0,0,0,.26), inset 0 1px 0 rgba(255,255,255,.28);
+    transition:transform .15s ease, filter .15s ease, box-shadow .15s ease;
+  }
+  .nav a svg{width:20px; height:20px; flex:none}
+  .nav a.nav-tools{background:linear-gradient(135deg,#2f6bff,#1d3fae)}
+  .nav a.nav-learn{background:linear-gradient(135deg,#0d9488,#0a5c50)}
+  .nav a.nav-prompts{background:linear-gradient(135deg,#9b5de5,#6d28d9)}
+  .nav a:hover{color:#fff; transform:translateY(-2px); filter:brightness(1.10)}
+  .nav a.active{box-shadow:0 0 0 3px var(--gold),0 10px 20px rgba(0,0,0,.30)}
+
+  .hero{
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.09'%3E%3Cpath d='M36 6 L66 36 L36 66 L6 36 Z'/%3E%3Ccircle cx='36' cy='36' r='10'/%3E%3Cpath d='M0 0 L18 18 M72 0 L54 18 M0 72 L18 54 M72 72 L54 54'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(135deg,var(--hero-a) 0%,var(--hero-b) 58%,var(--grad-c) 135%);
+  }
+  .hero-tiles{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:14px;
+    margin-top:28px; position:relative; z-index:1;
+  }
+  .hero-tile{
+    display:flex; align-items:center; gap:13px; text-decoration:none; color:#fff;
+    border:1px solid rgba(255,255,255,.32); border-radius:20px; padding:15px 18px;
+    box-shadow:0 14px 28px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.28);
+    transition:transform .15s ease, filter .15s ease; line-height:1.7; min-height:44px;
+  }
+  .hero-tile:hover{transform:translateY(-3px); filter:brightness(1.10)}
+  .hero-tile.tile-tools{background:linear-gradient(135deg,#2f6bff,#1d3fae)}
+  .hero-tile.tile-learn{background:linear-gradient(135deg,#0d9488,#0a5c50)}
+  .hero-tile.tile-prompts{background:linear-gradient(135deg,#9b5de5,#6d28d9)}
+  .hero-tile .tile-ic{
+    width:48px; height:48px; flex:none; border-radius:15px; display:grid; place-items:center;
+    background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.30);
+  }
+  .hero-tile .tile-ic svg{width:26px; height:26px}
+  .hero-tile b{display:block; font-size:1.14rem; line-height:1.7}
+  .hero-tile small{display:block; color:rgba(255,255,255,.86); font-size:.88rem; line-height:1.65}
+  .hero-tile .tile-arrow{margin-inline-start:auto; flex:none; opacity:.85}
+  .hero-tile .tile-arrow svg{width:22px; height:22px; display:block}
+
+  .theme-row{
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+    margin-top:16px; position:relative; z-index:1;
+    background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.24);
+    border-radius:18px; padding:10px 16px;
+  }
+  .theme-label{font-weight:700; color:#fff; line-height:1.8}
+  .theme-btn{
+    display:inline-flex; align-items:center; gap:8px; min-height:46px;
+    padding:5px 16px 5px 10px; padding-inline:10px 16px; border-radius:999px;
+    background:rgba(255,255,255,.10); color:#fff; border:2px solid rgba(255,255,255,.28);
+    font-weight:600; line-height:1.7; transition:transform .15s ease, background .15s ease;
+  }
+  .theme-btn:hover{background:rgba(255,255,255,.20); transform:translateY(-1px)}
+  .theme-btn.sel{border-color:var(--gold); background:rgba(255,255,255,.22);
+    box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+  .theme-btn .sw{
+    width:30px; height:30px; border-radius:50%; flex:none;
+    border:2px solid rgba(255,255,255,.65); box-shadow:0 4px 10px rgba(0,0,0,.30);
+  }
+  .sw-navy{background:linear-gradient(135deg,#2f6bff 55%,#f0b429 55%)}
+  .sw-green{background:linear-gradient(135deg,#0f7a5c 55%,#f2c14e 55%)}
+  .sw-purple{background:linear-gradient(135deg,#7c3aed 55%,#ec4899 55%)}
+  .sw-sunset{background:linear-gradient(135deg,#ea580c 55%,#be185d 55%)}
+  .hero-points{margin-top:16px}
+
+  .btn{background:linear-gradient(135deg,var(--grad-a),var(--grad-b));
+    box-shadow:0 10px 22px rgba(0,0,0,.26)}
+  .btn:hover{box-shadow:0 14px 28px rgba(0,0,0,.30)}
+  .btn.amber{background:linear-gradient(135deg,#ffd166,var(--gold))}
+  .chip.sel{background:linear-gradient(135deg,var(--grad-a),var(--grad-b))}
+  .lesson summary .n{background:linear-gradient(140deg,var(--grad-a),var(--grad-b)); color:#fff}
+  .workspace{background-image:linear-gradient(90deg,var(--grad-a),var(--grad-c) 55%,var(--gold))}
+  section{scroll-margin-top:96px}
+  .workspace{scroll-margin-top:96px}
+  .poster-preview{top:92px}
+  #tools .sec-head h2{background:linear-gradient(90deg,var(--gold),#2f6bff) right bottom / 72px 5px no-repeat}
+  #learn .sec-head h2{background:linear-gradient(90deg,var(--gold),#0d9488) right bottom / 72px 5px no-repeat}
+  #prompts .sec-head h2{background:linear-gradient(90deg,var(--gold),#9b5de5) right bottom / 72px 5px no-repeat}
+
+  .tool-card .ic{
+    width:52px; height:52px; border-radius:16px; color:#fff;
+    background:linear-gradient(140deg,#2f6bff,#1d3fae);
+    box-shadow:0 8px 16px rgba(0,0,0,.20), inset 0 1px 0 rgba(255,255,255,.30);
+  }
+  .tool-card:nth-child(4n+2) .ic{background:linear-gradient(140deg,#12b5a5,#0a6b5e); color:#fff}
+  .tool-card:nth-child(4n+3) .ic{background:linear-gradient(140deg,#9b5de5,#6d28d9); color:#fff}
+  .tool-card:nth-child(4n+4) .ic{background:linear-gradient(140deg,#f7c948,#e08a00); color:#3a2400}
+
+  @media (max-width:720px){
+    .topbar-in{padding:8px 0; gap:8px}
+    .brand{font-size:1.04rem; padding:4px 14px 4px 10px; padding-inline:10px 14px; border-radius:14px}
+    .brand .mark{width:36px; height:36px; border-radius:11px}
+    .nav{margin-inline-start:0; width:100%; gap:8px; flex-wrap:nowrap}
+    .nav a{flex:1; justify-content:center; min-height:48px; padding:5px 8px;
+      border-radius:14px; font-size:.98rem; gap:6px}
+    .nav a svg{width:18px; height:18px}
+    section{scroll-margin-top:132px}
+    .workspace{scroll-margin-top:132px}
+    .poster-preview{top:126px}
+    .hero-tiles{gap:9px; margin-top:22px}
+    .hero-tile{flex-direction:column; align-items:flex-start; gap:8px;
+      padding:13px 13px 11px; border-radius:17px}
+    .hero-tile .tile-ic{width:40px; height:40px; border-radius:12px}
+    .hero-tile .tile-ic svg{width:22px; height:22px}
+    .hero-tile b{font-size:1rem}
+    .hero-tile small{font-size:.8rem}
+    .hero-tile .tile-arrow{display:none}
+    .theme-row{padding:10px 12px; gap:8px}
+    .theme-label{width:100%}
+    .theme-btn{flex:1 1 40%; justify-content:center; padding-inline:8px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .nav a:hover,.hero-tile:hover,.theme-btn:hover{transform:none}
+  }
 </style>
 </head>
 <body>
@@ -448,9 +622,18 @@
       اردو ٹولز <span class="ltr">+</span> <span class="ltr">AI</span> سیکھیں
     </div>
     <nav class="nav" aria-label="اہم حصے">
-      <a href="#tools">ٹولز</a>
-      <a href="#learn"><span class="ltr">AI</span>&nbsp;سیکھیں</a>
-      <a href="#prompts">پرامپٹس</a>
+      <a class="nav-tools" href="#tools">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg>
+        ٹولز
+      </a>
+      <a class="nav-learn" href="#learn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <span><span class="ltr">AI</span>&nbsp;سیکھیں</span>
+      </a>
+      <a class="nav-prompts" href="#prompts">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        پرامپٹس
+      </a>
     </nav>
   </div>
 </header>
@@ -463,10 +646,31 @@
       <a class="btn amber" href="#tools">ٹولز استعمال کریں</a>
       <a class="btn ghost" href="#learn"><span class="ltr">AI</span>&nbsp;سیکھنا شروع کریں</a>
     </div>
+    <div class="hero-tiles">
+      <a class="hero-tile tile-tools" href="#tools">
+        <span class="tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg></span>
+        <span><b>ٹولز</b><small>16 مفت ٹولز</small></span>
+        <span class="tile-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></span>
+      </a>
+      <a class="hero-tile tile-learn" href="#learn">
+        <span class="tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+        <span><b><span class="ltr">AI</span>&nbsp;سیکھیں</b><small>8 آسان اردو اسباق</small></span>
+        <span class="tile-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></span>
+      </a>
+      <a class="hero-tile tile-prompts" href="#prompts">
+        <span class="tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+        <span><b>پرامپٹس</b><small>18 تیار پرامپٹس</small></span>
+        <span class="tile-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></span>
+      </a>
+    </div>
+    <div class="theme-row" aria-label="ویب سائٹ کی تھیم منتخب کریں">
+      <span class="theme-label">تھیم منتخب کریں:</span>
+      <button type="button" class="theme-btn sel" data-theme-value="navy" aria-pressed="true"><span class="sw sw-navy" aria-hidden="true"></span>نیلا سنہرا</button>
+      <button type="button" class="theme-btn" data-theme-value="green" aria-pressed="false"><span class="sw sw-green" aria-hidden="true"></span>سبز</button>
+      <button type="button" class="theme-btn" data-theme-value="purple" aria-pressed="false"><span class="sw sw-purple" aria-hidden="true"></span>جامنی</button>
+      <button type="button" class="theme-btn" data-theme-value="sunset" aria-pressed="false"><span class="sw sw-sunset" aria-hidden="true"></span>غروب</button>
+    </div>
     <div class="hero-points">
-      <span>16 مفت ٹولز</span>
-      <span>8 اردو اسباق</span>
-      <span>18 تیار پرامپٹس</span>
       <span>سائن اپ کی ضرورت نہیں</span>
       <span>فائلیں آپ کے موبائل میں ہی رہتی ہیں</span>
       <span>موبائل اور کمپیوٹر دونوں پر</span>
@@ -2942,11 +3146,48 @@
   }
   $("promptChips").addEventListener("click", function(e){
     var b = e.target.closest(".chip"); if(!b) return;
-    document.querySelectorAll(".chip").forEach(function(ch){ ch.classList.remove("sel"); });
+    document.querySelectorAll("#promptChips .chip").forEach(function(ch){ ch.classList.remove("sel"); });
     b.classList.add("sel");
     renderPrompts(b.dataset.cat);
   });
   renderPrompts("all");
+
+  /* ---------- theme picker ---------- */
+  var THEME_NAMES = {navy:"نیلا سنہرا", green:"سبز", purple:"جامنی", sunset:"غروب"};
+  document.querySelectorAll(".theme-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var value = btn.dataset.themeValue;
+      if(value === "navy"){ document.documentElement.removeAttribute("data-theme"); }
+      else { document.documentElement.setAttribute("data-theme", value); }
+      document.querySelectorAll(".theme-btn").forEach(function(b){
+        var on = b === btn;
+        b.classList.toggle("sel", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      toast("تھیم بدل گئی: " + (THEME_NAMES[value] || value));
+    });
+  });
+
+  /* ---------- colourful nav: highlight current section ---------- */
+  var navLinks = document.querySelectorAll(".nav a");
+  function setActiveNav(id){
+    navLinks.forEach(function(a){
+      a.classList.toggle("active", a.getAttribute("href") === "#" + id);
+    });
+  }
+  navLinks.forEach(function(a){
+    a.addEventListener("click", function(){ setActiveNav(a.getAttribute("href").slice(1)); });
+  });
+  if("IntersectionObserver" in window){
+    var navObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting) setActiveNav(entry.target.id);
+      });
+    }, {rootMargin:"-35% 0px -55% 0px"});
+    ["tools","learn","prompts"].forEach(function(id){
+      var sec = $(id); if(sec) navObserver.observe(sec);
+    });
+  }
 })();
 </script>
 </body>
