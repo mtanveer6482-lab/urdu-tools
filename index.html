@@ -1,0 +1,2850 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>اردو ٹولز + AI سیکھیں</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Gulzar&family=Noto+Naskh+Arabic:wght@400;600;700&family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&family=El+Messiri:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root{
+    --bg:#f4f7f6; --surface:#ffffff; --surface2:#eaf2f0; --ink:#12211e; --muted:#4c625d;
+    --brand:#0b6e5d; --brand-ink:#ffffff; --brand-soft:#dcefe9; --accent:#d97706; --accent-soft:#fdf0dd;
+    --line:#d5e2de; --danger:#b42318; --shadow:0 10px 30px rgba(11,60,50,.10);
+    --hero-a:#07332c; --hero-b:#0b6e5d;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c1514; --surface:#14201e; --surface2:#1a2a27; --ink:#e8f2ef; --muted:#a7beb8;
+      --brand:#2fbf9f; --brand-ink:#06231c; --brand-soft:#173a33; --accent:#f0a13c; --accent-soft:#3a2a12;
+      --line:#27403a; --danger:#ff8a7a; --shadow:0 10px 30px rgba(0,0,0,.35);
+      --hero-a:#052620; --hero-b:#0a5747;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Nastaliq Urdu", serif; font-size:17px; line-height:2.05;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  h1,h2,h3{line-height:1.9; margin:0; font-weight:700}
+  p{margin:0}
+  button,input,select,textarea{font-family:inherit; font-size:1rem}
+  button{cursor:pointer}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 18px}
+  .ltr{direction:ltr; unicode-bidi:embed}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:50; background:var(--surface);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-in{display:flex; align-items:center; gap:14px; padding:6px 0; flex-wrap:wrap}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:700; font-size:1.12rem; line-height:1.8}
+  .brand .mark{
+    width:38px; height:38px; border-radius:11px; flex:none;
+    background:linear-gradient(135deg,var(--hero-b),var(--accent));
+    display:grid; place-items:center; color:#fff;
+  }
+  .brand .mark svg{width:22px;height:22px}
+  .nav{margin-inline-start:auto; display:flex; gap:4px; flex-wrap:wrap}
+  .nav a{
+    color:var(--ink); text-decoration:none; padding:4px 14px; border-radius:999px;
+    min-height:40px; display:inline-flex; align-items:center; line-height:1.7;
+  }
+  .nav a:hover{background:var(--brand-soft)}
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:linear-gradient(150deg,var(--hero-a),var(--hero-b) 70%);
+    color:#f2faf7; padding:44px 0 40px; position:relative; overflow:hidden;
+  }
+  .hero::after{
+    content:""; position:absolute; inset-inline-end:-90px; top:-90px; width:300px; height:300px;
+    border-radius:50%; border:44px solid rgba(255,255,255,.07);
+  }
+  .hero h1{font-size:clamp(1.9rem,5.4vw,3.1rem); max-width:16em; position:relative; z-index:1}
+  .hero h1 .hl{color:#ffc978}
+  .hero .sub{max-width:38em; color:#d7ece5; margin-top:10px; position:relative; z-index:1}
+  .hero-cta{display:flex; gap:12px; flex-wrap:wrap; margin-top:22px; position:relative; z-index:1}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    min-height:48px; padding:6px 24px; border-radius:14px; border:1px solid transparent;
+    background:var(--brand); color:var(--brand-ink); font-weight:700; line-height:1.8;
+    text-decoration:none; transition:transform .15s ease, background .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn.amber{background:var(--accent); color:#fff}
+  .btn.ghost{background:transparent; color:inherit; border-color:rgba(255,255,255,.45)}
+  .btn.soft{background:var(--brand-soft); color:var(--ink)}
+  .btn:disabled{opacity:.45; cursor:not-allowed; transform:none}
+  .hero-points{display:flex; gap:10px; flex-wrap:wrap; margin-top:26px; position:relative; z-index:1}
+  .hero-points span{
+    background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22);
+    padding:2px 16px; border-radius:999px; font-size:.95rem; line-height:1.9;
+  }
+
+  section{padding:44px 0 8px}
+  .sec-head{margin-bottom:20px}
+  .sec-head h2{font-size:clamp(1.5rem,3.6vw,2.1rem)}
+  .sec-head p{color:var(--muted); max-width:44em}
+
+  /* ---------- tool cards ---------- */
+  .tools-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px}
+  .tool-card{
+    text-align:start; background:var(--surface); border:1px solid var(--line); border-radius:18px;
+    padding:18px; color:var(--ink); line-height:1.95; box-shadow:var(--shadow);
+    display:flex; flex-direction:column; gap:4px; min-height:44px;
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  .tool-card:hover{transform:translateY(-2px); border-color:var(--brand)}
+  .tool-card.active{border-color:var(--brand); outline:2px solid var(--brand-soft)}
+  .tool-card .ic{
+    width:46px; height:46px; border-radius:13px; background:var(--brand-soft); color:var(--brand);
+    display:grid; place-items:center; margin-bottom:6px;
+  }
+  .tool-card .ic svg{width:25px;height:25px}
+  .tool-card h3{font-size:1.12rem}
+  .tool-card p{color:var(--muted); font-size:.95rem}
+
+  /* ---------- workspace ---------- */
+  .workspace{
+    margin-top:22px; background:var(--surface); border:1px solid var(--line);
+    border-radius:22px; box-shadow:var(--shadow); padding:24px; scroll-margin-top:84px;
+  }
+  .panel{display:none}
+  .panel.open{display:block}
+  .panel h3{font-size:1.35rem; margin-bottom:2px}
+  .panel .hint{color:var(--muted); margin-bottom:16px}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+  @media (max-width:720px){ .grid2{grid-template-columns:1fr} .workspace{padding:18px} }
+  label.f{display:block; margin-bottom:14px; line-height:1.9}
+  label.f > span{display:block; font-weight:600; margin-bottom:2px}
+  input[type="text"],input[type="number"],input[type="date"],textarea,select{
+    width:100%; min-height:48px; padding:6px 14px; border-radius:12px;
+    border:1px solid var(--line); background:var(--bg); color:var(--ink); line-height:1.8;
+  }
+  textarea{min-height:120px; resize:vertical}
+  input[type="range"]{width:100%; min-height:40px; accent-color:var(--brand)}
+  .num{direction:ltr; text-align:left}
+  .file-drop{
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+    border:2px dashed var(--line); border-radius:16px; padding:26px 16px; text-align:center;
+    background:var(--surface2); cursor:pointer; min-height:110px; line-height:1.9;
+  }
+  .file-drop:hover{border-color:var(--brand)}
+  .file-drop input{display:none}
+  .file-drop strong{color:var(--brand)}
+  .result{
+    background:var(--surface2); border:1px solid var(--line); border-radius:16px; padding:16px 18px;
+  }
+  .result .big{font-size:1.5rem; font-weight:700; color:var(--brand); line-height:1.8}
+  .rows{display:grid; gap:2px}
+  .rows .r{display:flex; justify-content:space-between; gap:14px; border-bottom:1px dashed var(--line); padding:2px 0}
+  .rows .r:last-child{border-bottom:none}
+  .rows .r b{white-space:nowrap}
+  .actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px}
+  .preview-img{max-width:100%; border-radius:14px; border:1px solid var(--line); display:block}
+  .muted{color:var(--muted)} .small{font-size:.92rem}
+  .err{color:var(--danger)}
+  .schedule{max-height:300px; overflow:auto; margin-top:12px}
+  table{width:100%; border-collapse:collapse}
+  th,td{padding:4px 10px; border-bottom:1px solid var(--line); text-align:start; line-height:1.9}
+  th{color:var(--muted); font-weight:600}
+  .swatches{display:flex; gap:10px; flex-wrap:wrap; margin:6px 0 14px}
+  .swatch{
+    width:52px; height:52px; border-radius:14px; border:3px solid transparent; padding:0;
+    cursor:pointer; box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);
+  }
+  .swatch.sel{border-color:var(--ink)}
+  .swatch:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+  #qrBox{display:grid; place-items:center; padding:18px; background:#fff; border-radius:16px; border:1px solid var(--line); min-height:200px}
+  #qrBox img,#qrBox canvas{max-width:100%}
+  .check{display:flex; align-items:center; gap:10px; min-height:44px; cursor:pointer; line-height:1.8}
+  .check input{width:22px; height:22px; accent-color:var(--brand); flex:none}
+  .pass-out{
+    direction:ltr; text-align:left; font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:1.15rem; word-break:break-all; line-height:1.7;
+  }
+
+
+  /* ---------- poster designer ---------- */
+  .tpl-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .tpl-search{margin-inline-start:auto;width:min(260px,100%);min-height:46px;padding:4px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);line-height:1.8}
+  .tpl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px;margin:4px 0 22px}
+  .tpl-card{background:var(--surface2);border:2px solid var(--line);border-radius:16px;padding:8px;color:var(--ink);display:flex;flex-direction:column;gap:5px;align-items:center;line-height:1.7;min-height:44px;transition:border-color .15s ease,transform .15s ease}
+  .tpl-card:hover{border-color:var(--brand);transform:translateY(-2px)}
+  .tpl-card.sel{border-color:var(--accent);outline:2px solid var(--accent-soft)}
+  .tpl-thumb{height:132px;width:100%;display:grid;place-items:center;overflow:hidden;border-radius:10px;background:rgba(0,0,0,.07)}
+  .tpl-thumb canvas{max-width:100%;max-height:132px;width:auto;height:auto;border-radius:6px;display:block}
+  .tpl-card b{font-size:.96rem;line-height:1.7}
+  .tpl-card>span:last-child{font-size:.8rem;color:var(--muted);line-height:1.6}
+  .ctl-h{font-weight:700;margin:20px 0 10px;color:var(--brand);line-height:1.8}
+  .color-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px}
+  input[type="color"]{width:64px;height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px;cursor:pointer}
+  .poster-preview{position:sticky;top:78px}
+  .poster-preview canvas{max-width:100%;max-height:72vh;width:auto;height:auto;margin-inline:auto}
+  @media (max-width:720px){
+    .poster-grid{display:flex;flex-direction:column}
+    .poster-grid>div:last-child{order:-1}
+    .poster-preview{top:62px;z-index:6;background:var(--surface);padding:8px 0 4px}
+    .poster-preview canvas{max-height:44vh}
+    .tpl-grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+    .tpl-thumb{height:112px}
+    .tpl-thumb canvas{max-height:112px}
+    .tpl-search{margin-inline-start:0;width:100%}
+  }
+  /* ---------- lessons ---------- */
+  .lesson{
+    background:var(--surface); border:1px solid var(--line); border-radius:18px;
+    margin-bottom:12px; box-shadow:var(--shadow); overflow:hidden;
+  }
+  .lesson summary{
+    cursor:pointer; padding:14px 20px; font-weight:700; font-size:1.12rem; line-height:1.9;
+    list-style:none; display:flex; align-items:center; gap:12px; min-height:56px;
+  }
+  .lesson summary::-webkit-details-marker{display:none}
+  .lesson summary .n{
+    flex:none; width:36px; height:36px; border-radius:50%; background:var(--brand-soft);
+    color:var(--brand); display:grid; place-items:center; font-size:1rem;
+  }
+  .lesson summary .chev{margin-inline-start:auto; color:var(--muted); transition:transform .2s}
+  .lesson[open] summary .chev{transform:rotate(180deg)}
+  .lesson .body{padding:0 20px 20px; color:var(--ink)}
+  .lesson .body p{margin-bottom:10px}
+  .lesson ul{margin:0 0 12px; padding-inline-start:22px}
+  .prompt-box{
+    background:var(--accent-soft); border:1px solid var(--line); border-radius:14px; padding:14px 16px;
+  }
+  .prompt-box .lbl{font-weight:700; color:var(--accent); line-height:1.8}
+  .copy-btn{
+    margin-top:8px; min-height:44px; padding:4px 20px; border-radius:11px; border:1px solid var(--line);
+    background:var(--surface); color:var(--ink); font-weight:600; line-height:1.8;
+  }
+  .copy-btn:hover{border-color:var(--brand)}
+
+  /* ---------- prompts ---------- */
+  .chips{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px}
+  .chip{
+    min-height:44px; padding:4px 20px; border-radius:999px; border:1px solid var(--line);
+    background:var(--surface); color:var(--ink); line-height:1.8; font-weight:600;
+  }
+  .chip.sel{background:var(--brand); color:var(--brand-ink); border-color:var(--brand)}
+  .prompt-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:14px}
+  @media (max-width:380px){ .prompt-grid{grid-template-columns:1fr} }
+  .prompt-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:18px;
+    box-shadow:var(--shadow); display:flex; flex-direction:column;
+  }
+  .prompt-card .cat{
+    align-self:flex-start; background:var(--brand-soft); color:var(--brand);
+    padding:0 14px; border-radius:999px; font-size:.88rem; font-weight:700; line-height:1.9;
+  }
+  .prompt-card h3{font-size:1.08rem; margin-top:6px}
+  .prompt-card p{color:var(--muted); flex:1}
+
+  /* ---------- roadmap ---------- */
+  .steps{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px}
+  .step{background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:18px; box-shadow:var(--shadow)}
+  .step .n{
+    width:38px;height:38px;border-radius:50%;background:var(--accent-soft);color:var(--accent);
+    display:grid;place-items:center;font-weight:700;margin-bottom:6px;
+  }
+  .step h3{font-size:1.08rem}
+  .step p{color:var(--muted); font-size:.96rem}
+
+  footer{margin-top:52px; border-top:1px solid var(--line); padding:26px 0 34px; color:var(--muted)}
+  .toast{
+    position:fixed; inset-inline:0; bottom:calc(18px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    display:flex; justify-content:center; pointer-events:none; z-index:99; padding:0 16px;
+  }
+  .toast span{
+    background:var(--ink); color:var(--bg); padding:6px 24px; border-radius:999px;
+    opacity:0; transform:translateY(8px); transition:opacity .25s, transform .25s; line-height:1.9;
+    box-shadow:var(--shadow); text-align:center;
+  }
+  .toast.show span{opacity:1; transform:none}
+  /* ---------- tool search / extra tools ---------- */
+  .tool-tools{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:16px}
+  .tool-search{flex:1 1 240px; position:relative}
+  .tool-search input{
+    width:100%; min-height:52px; padding:6px 18px; border-radius:999px;
+    border:1px solid var(--line); background:var(--surface); color:var(--ink); line-height:1.8;
+    box-shadow:var(--shadow);
+  }
+  .tool-card.hide{display:none}
+  .no-tools{display:none; background:var(--surface); border:1px dashed var(--line); border-radius:16px; padding:20px; text-align:center; color:var(--muted)}
+  .no-tools.show{display:block}
+  .item-row{display:grid; grid-template-columns:2fr .8fr 1fr auto; gap:8px; margin-bottom:8px; align-items:center}
+  .item-row input{min-height:46px}
+  .icon-btn{
+    width:44px; height:44px; border-radius:12px; border:1px solid var(--line);
+    background:var(--surface2); color:var(--danger); font-size:1.2rem; line-height:1;
+  }
+  @media (max-width:560px){
+    .item-row{grid-template-columns:1fr 1fr}
+    .item-row .rec-name{grid-column:1 / -1}
+  }
+  .link-out{
+    direction:ltr; text-align:left; word-break:break-all; font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:.95rem; line-height:1.7;
+  }
+  .stat-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; margin-top:12px}
+  .stat{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:10px 14px; text-align:center}
+  .stat b{display:block; font-size:1.35rem; color:var(--brand); line-height:1.6}
+  .stat span{color:var(--muted); font-size:.9rem}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto} *{transition:none !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg>
+      </span>
+      اردو ٹولز <span class="ltr">+</span> <span class="ltr">AI</span> سیکھیں
+    </div>
+    <nav class="nav" aria-label="اہم حصے">
+      <a href="#tools">ٹولز</a>
+      <a href="#learn"><span class="ltr">AI</span>&nbsp;سیکھیں</a>
+      <a href="#prompts">پرامپٹس</a>
+      <a href="#roadmap">اگلا منصوبہ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>روزمرہ کے کام، اب <span class="hl">اردو میں</span> اور بالکل مفت</h1>
+    <p class="sub">تصویر چھوٹی کریں، <span class="ltr">PDF</span> اور پاسپورٹ تصویر بنائیں، <span class="ltr">QR</span> کوڈ، پوسٹر اور رسید تیار کریں، قسط، زکوٰۃ اور عمر کا حساب لگائیں — اور ساتھ ساتھ آسان اردو میں سیکھیں کہ <span class="ltr">AI</span> سے اپنے کام کیسے کروائے جاتے ہیں۔</p>
+    <div class="hero-cta">
+      <a class="btn amber" href="#tools">ٹولز استعمال کریں</a>
+      <a class="btn ghost" href="#learn"><span class="ltr">AI</span>&nbsp;سیکھنا شروع کریں</a>
+    </div>
+    <div class="hero-points">
+      <span>16 مفت ٹولز</span>
+      <span>8 اردو اسباق</span>
+      <span>18 تیار پرامپٹس</span>
+      <span>سائن اپ کی ضرورت نہیں</span>
+      <span>فائلیں آپ کے موبائل میں ہی رہتی ہیں</span>
+      <span>موبائل اور کمپیوٹر دونوں پر</span>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ================= TOOLS ================= -->
+  <section id="tools">
+    <div class="sec-head">
+      <h2>مفت اردو ٹولز</h2>
+      <p>کسی بھی ٹول پر دبائیں، وہ نیچے کھل جائے گا۔ تمام کام آپ کے اپنے موبائل یا کمپیوٹر کے اندر ہوتا ہے، کوئی فائل کہیں بھیجی نہیں جاتی۔</p>
+    </div>
+
+    <div class="tool-tools">
+      <div class="tool-search">
+        <input type="text" id="toolSearch" placeholder="ٹول تلاش کریں… مثلاً قسط، تصویر، زکوٰۃ" aria-label="ٹول تلاش کریں">
+      </div>
+    </div>
+    <div class="chips" id="toolChips" aria-label="ٹولز کی اقسام">
+      <button type="button" class="chip sel" data-tcat="all">تمام ٹولز</button>
+      <button type="button" class="chip" data-tcat="image">تصویر و دستاویز</button>
+      <button type="button" class="chip" data-tcat="calc">حساب کتاب</button>
+      <button type="button" class="chip" data-tcat="business">کاروبار</button>
+      <button type="button" class="chip" data-tcat="daily">روزمرہ</button>
+    </div>
+
+    <div class="tools-grid" id="toolsGrid">
+      <button type="button" class="tool-card active" data-tool="img">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg></span>
+        <h3>تصویر چھوٹی کریں</h3>
+        <p>بڑی تصویر کا سائز کم کریں تاکہ واٹس ایپ یا فارم میں آسانی سے جائے۔</p>
+      </button>
+      <button type="button" class="tool-card" data-tool="pdf">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6M9 11h2"/></svg></span>
+        <h3>تصویر سے <span class="ltr">PDF</span> بنائیں</h3>
+        <p>ایک یا زیادہ تصویروں کو ایک <span class="ltr">PDF</span> فائل میں بدل دیں۔</p>
+      </button>
+      <button type="button" class="tool-card" data-tool="qr">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg></span>
+        <h3><span class="ltr">QR</span> کوڈ بنائیں</h3>
+        <p>دکان، واٹس ایپ نمبر یا کسی لنک کا <span class="ltr">QR</span> کوڈ بنائیں۔</p>
+      </button>
+      <button type="button" class="tool-card" data-tool="poster">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span>
+        <h3>اردو پوسٹر ڈیزائنر</h3>
+        <p>26 تیار ٹیمپلیٹس، 24 پس منظر، مختلف سائز اور فونٹ — اشتہار، مبارکباد اور اسٹیٹس کے لیے۔</p>
+      </button>
+      <button type="button" class="tool-card" data-tool="installment">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/></svg></span>
+        <h3>قسط کیلکولیٹر</h3>
+        <p>موبائل یا سامان کی ماہانہ قسط اور کل رقم کا حساب لگائیں۔</p>
+      </button>
+      <button type="button" class="tool-card" data-tool="words">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5h16v2M9 20h6M12 5v15"/></svg></span>
+        <h3>رقم الفاظ میں</h3>
+        <p>کسی بھی رقم کو اردو الفاظ میں لکھا ہوا حاصل کریں، چیک وغیرہ کے لیے۔</p>
+      </button>
+      <button type="button" class="tool-card" data-tool="counter">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></span>
+        <h3>الفاظ گنیں</h3>
+        <p>مضمون یا پیغام کے الفاظ، حروف اور جملے گنیں۔</p>
+      </button>
+      <button type="button" class="tool-card" data-tool="password">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+        <h3>مضبوط پاس ورڈ بنائیں</h3>
+        <p>اکاؤنٹ کی حفاظت کے لیے مشکل اور محفوظ پاس ورڈ بنائیں۔</p>
+      </button>
+      <button type="button" class="tool-card" data-tool="passport">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7 20c1.2-2.4 2.9-3.5 5-3.5s3.8 1.1 5 3.5"/></svg></span>
+        <h3>پاسپورٹ سائز تصویر</h3>
+        <p>فارم اور شناختی کارڈ کے لیے تصویر درست سائز میں بنائیں، چھ کاپیوں والی شیٹ بھی۔</p>
+      </button>
+      <button type="button" class="tool-card" data-tool="receipt">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-2-1.5L14 22l-2-1.5L10 22l-2-1.5L6 22z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></span>
+        <h3>رسید / بل بنائیں</h3>
+        <p>دکان کی رسید بنائیں، کل رقم خود جمع ہو گی، تصویر ڈاؤن لوڈ کر کے بھیجیں۔</p>
+      </button>
+      <button type="button" class="tool-card" data-tool="whatsapp">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5c.5 2.5 2.5 4.5 5 5l1.5-1.5 2.5 1c-.3 1.5-1.5 2.5-3 2.5-4.5 0-8.5-4-8.5-8.5 0-1.5 1-2.7 2.5-3l1 2.5z"/></svg></span>
+        <h3>واٹس ایپ لنک بنائیں</h3>
+        <p>نمبر اور پیغام سے ایسا لنک بنائیں جس پر دبانے سے سیدھی چیٹ کھلے۔</p>
+      </button>
+      <button type="button" class="tool-card" data-tool="age">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16M5 21v-6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6"/><path d="M12 9V5M12 5a1.8 1.8 0 1 0 0-3.6A1.8 1.8 0 0 0 12 5zM7 13v-1M17 13v-1"/></svg></span>
+        <h3>عمر کیلکولیٹر</h3>
+        <p>تاریخِ پیدائش سے عمر سال، مہینے اور دن میں جانیں، اگلی سالگرہ بھی۔</p>
+      </button>
+      <button type="button" class="tool-card" data-tool="zakat">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.2 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21z"/></svg></span>
+        <h3>زکوٰۃ کیلکولیٹر</h3>
+        <p>نقد، سونا، چاندی اور کاروباری سامان پر ڈھائی فیصد زکوٰۃ کا حساب۔</p>
+      </button>
+      <button type="button" class="tool-card" data-tool="percent">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></span>
+        <h3>فیصد، رعایت اور منافع</h3>
+        <p>رعایت کے بعد قیمت، فیصد اضافہ اور خرید و فروخت پر منافع جانیں۔</p>
+      </button>
+      <button type="button" class="tool-card" data-tool="unit">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4"/></svg></span>
+        <h3>یونٹ کنورٹر</h3>
+        <p>مرلہ، کنال، ایکڑ، من، تولہ، کلومیٹر اور درجہ حرارت آپس میں بدلیں۔</p>
+      </button>
+      <button type="button" class="tool-card" data-tool="datecalc">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15h3"/></svg></span>
+        <h3>تاریخ کیلکولیٹر</h3>
+        <p>دو تاریخوں کے درمیان دن گنیں یا کسی تاریخ میں دن جوڑ کر نئی تاریخ جانیں۔</p>
+      </button>
+    </div>
+    <div class="no-tools" id="noTools">اس نام کا کوئی ٹول نہیں ملا۔ دوسرا لفظ آزمائیں یا ”تمام ٹولز“ دبائیں۔</div>
+
+    <div class="workspace" id="workspace">
+
+      <!-- image compress -->
+      <div class="panel open" id="panel-img">
+        <h3>تصویر چھوٹی کریں</h3>
+        <p class="hint">تصویر منتخب کریں، چوڑائی اور معیار طے کریں، پھر نئی چھوٹی تصویر ڈاؤن لوڈ کر لیں۔</p>
+        <div class="grid2">
+          <div>
+            <label class="file-drop">
+              <input type="file" id="imgFile" accept="image/*">
+              <strong>تصویر منتخب کریں</strong>
+              <span class="muted small" id="imgFileName">ابھی کوئی تصویر منتخب نہیں</span>
+            </label>
+            <label class="f" style="margin-top:14px"><span>نئی چوڑائی (پکسل)</span>
+              <input type="number" class="num" id="imgWidth" value="1080" min="100" max="4000" step="10">
+            </label>
+            <label class="f"><span>معیار: <b class="ltr" id="imgQVal">80%</b></span>
+              <input type="range" id="imgQuality" min="30" max="95" value="80">
+            </label>
+            <div class="actions">
+              <button type="button" class="btn" id="imgGo" disabled>تصویر چھوٹی کریں</button>
+              <button type="button" class="btn amber" id="imgDl" disabled>ڈاؤن لوڈ کریں</button>
+            </div>
+          </div>
+          <div>
+            <div class="result" id="imgResult">
+              <p class="muted">نتیجہ یہاں نظر آئے گا۔</p>
+            </div>
+            <img class="preview-img" id="imgPreview" alt="چھوٹی کی گئی تصویر کا نمونہ" style="display:none;margin-top:14px">
+          </div>
+        </div>
+      </div>
+
+      <!-- image to pdf -->
+      <div class="panel" id="panel-pdf">
+        <h3>تصویر سے <span class="ltr">PDF</span> بنائیں</h3>
+        <p class="hint">ایک یا زیادہ تصویریں منتخب کریں۔ ہر تصویر <span class="ltr">PDF</span> کے الگ صفحے پر آئے گی، اسی ترتیب میں جس میں آپ نے منتخب کیں۔</p>
+        <div class="grid2">
+          <div>
+            <label class="file-drop">
+              <input type="file" id="pdfFiles" accept="image/*" multiple>
+              <strong>تصویریں منتخب کریں</strong>
+              <span class="muted small" id="pdfFileName">ابھی کوئی تصویر منتخب نہیں</span>
+            </label>
+            <div class="actions">
+              <button type="button" class="btn" id="pdfGo" disabled><span class="ltr">PDF</span>&nbsp;بنائیں اور ڈاؤن لوڈ کریں</button>
+            </div>
+          </div>
+          <div class="result" id="pdfResult"><p class="muted">شناختی کارڈ، رسید یا دستاویز کی تصویر کو <span class="ltr">PDF</span> بنا کر بھیجنا آسان ہو جاتا ہے۔</p></div>
+        </div>
+      </div>
+
+      <!-- qr -->
+      <div class="panel" id="panel-qr">
+        <h3><span class="ltr">QR</span> کوڈ بنائیں</h3>
+        <p class="hint">لنک، واٹس ایپ نمبر یا کوئی بھی متن لکھیں۔ دکان کے کاؤنٹر پر لگانے کے لیے تصویر ڈاؤن لوڈ کر لیں۔</p>
+        <div class="grid2">
+          <div>
+            <label class="f"><span>متن یا لنک</span>
+              <input type="text" id="qrText" placeholder="مثلاً https://wa.me/923001234567">
+            </label>
+            <label class="f"><span>سائز</span>
+              <select id="qrSize">
+                <option value="256">چھوٹا</option>
+                <option value="384" selected>درمیانہ</option>
+                <option value="512">بڑا (چھپائی کے لیے)</option>
+              </select>
+            </label>
+            <div class="actions">
+              <button type="button" class="btn" id="qrGo">کوڈ بنائیں</button>
+              <button type="button" class="btn amber" id="qrDl" disabled>تصویر ڈاؤن لوڈ کریں</button>
+            </div>
+            <p class="small muted" style="margin-top:10px">واٹس ایپ کے لیے اس طرح لکھیں: <span class="ltr">https://wa.me/92</span> کے بعد اپنا نمبر بغیر صفر کے۔</p>
+          </div>
+          <div id="qrBox"><p class="muted">کوڈ یہاں نظر آئے گا۔</p></div>
+        </div>
+      </div>
+
+      <!-- poster -->
+      <div class="panel" id="panel-poster">
+        <h3>اردو پوسٹر ڈیزائنر</h3>
+        <p class="hint">تیار ٹیمپلیٹ منتخب کریں، الفاظ اپنے حساب سے بدلیں، سائز اور انداز طے کریں، اور فیس بک، واٹس ایپ یا یوٹیوب کے لیے تیار پوسٹر ڈاؤن لوڈ کریں۔ چاہیں تو اپنی تصویر بھی پس منظر میں لگا سکتے ہیں۔</p>
+
+        <div class="tpl-head">
+          <strong>تیار ٹیمپلیٹس <span class="muted small">(26 ڈیزائن)</span></strong>
+          <input type="text" id="tplSearch" class="tpl-search" placeholder="ٹیمپلیٹ تلاش کریں…" aria-label="ٹیمپلیٹ تلاش کریں">
+        </div>
+        <div class="chips" id="tplChips" aria-label="ٹیمپلیٹ کی اقسام" style="margin-top:10px">
+          <button type="button" class="chip sel" data-tplcat="all">تمام</button>
+          <button type="button" class="chip" data-tplcat="business">کاروبار و اشتہار</button>
+          <button type="button" class="chip" data-tplcat="islamic">اسلامی</button>
+          <button type="button" class="chip" data-tplcat="greeting">مبارکباد</button>
+          <button type="button" class="chip" data-tplcat="education">تعلیم</button>
+          <button type="button" class="chip" data-tplcat="poetry">شاعری و اقوال</button>
+          <button type="button" class="chip" data-tplcat="event">دعوت و تقریب</button>
+          <button type="button" class="chip" data-tplcat="social">سوشل میڈیا</button>
+        </div>
+        <div class="tpl-grid" id="tplGrid"></div>
+        <div class="no-tools" id="tplNone">اس نام کا کوئی ٹیمپلیٹ نہیں ملا۔ دوسرا لفظ آزمائیں۔</div>
+
+        <div class="grid2 poster-grid">
+          <div>
+            <p class="ctl-h" style="margin-top:0">الفاظ لکھیں</p>
+            <label class="f"><span>اوپر والا چھوٹا لیبل</span>
+              <input type="text" id="posterBadge" value="خصوصی پیشکش" maxlength="40">
+            </label>
+            <label class="f"><span>بڑا عنوان</span>
+              <input type="text" id="posterTitle" value="خصوصی آفر!" maxlength="70">
+            </label>
+            <label class="f"><span>تفصیل</span>
+              <textarea id="posterSub" maxlength="200" style="min-height:84px">تمام موبائل فونز پر آسان اقساط دستیاب ہیں۔ آج ہی رابطہ کریں۔</textarea>
+            </label>
+            <label class="f"><span>نیچے لکھا نام / نمبر</span>
+              <input type="text" id="posterFoot" value="رابطہ: 0300-1234567" maxlength="60">
+            </label>
+
+            <p class="ctl-h">سائز اور انداز</p>
+            <div class="grid2" style="gap:12px">
+              <label class="f"><span>پوسٹر کا سائز</span>
+                <select id="posterSize">
+                  <option value="square">مربع پوسٹ 1080×1080</option>
+                  <option value="portrait">پورٹریٹ پوسٹ 1080×1350</option>
+                  <option value="story">واٹس ایپ اسٹیٹس 1080×1920</option>
+                  <option value="fb">فیس بک پوسٹ 1200×630</option>
+                  <option value="yt">یوٹیوب تھمب نیل 1280×720</option>
+                  <option value="banner">بینر / پنا فلیکس 1920×640</option>
+                </select>
+              </label>
+              <label class="f"><span>ڈیزائن کا انداز</span>
+                <select id="posterLayout">
+                  <option value="center">کلاسک درمیان</option>
+                  <option value="arch">محراب فریم</option>
+                  <option value="side">سائیڈ پینل</option>
+                  <option value="split">اوپر رنگ بلاک</option>
+                  <option value="bottom">نیچے رنگ پٹی</option>
+                  <option value="ribbon">کونے پر ربن</option>
+                  <option value="quote">قول والا انداز</option>
+                  <option value="minimal">سادہ اور صاف</option>
+                </select>
+              </label>
+              <label class="f"><span>فونٹ</span>
+                <select id="posterFont">
+                  <option value="nastaliq">نستعلیق (اصل اردو)</option>
+                  <option value="gulzar">گلزار</option>
+                  <option value="naskh">نسخ</option>
+                  <option value="amiri">امیری خطاطی</option>
+                  <option value="scheherazade">شہر زاد</option>
+                  <option value="messiri">المسیری (جدید)</option>
+                </select>
+              </label>
+              <label class="f"><span>سجاوٹ کا نشان</span>
+                <select id="posterOrnament">
+                  <option value="none">کوئی نہیں</option>
+                  <option value="crescent">چاند ستارہ</option>
+                  <option value="mosque">مسجد</option>
+                  <option value="lantern">فانوس</option>
+                  <option value="star">آٹھ کونا ستارہ</option>
+                  <option value="flower">پھول</option>
+                  <option value="diamond">ہیرا</option>
+                  <option value="heart">دل</option>
+                  <option value="percent">فیصد نشان</option>
+                  <option value="book">کتاب</option>
+                  <option value="cap">گریجویشن ٹوپی</option>
+                </select>
+              </label>
+              <label class="f"><span>متن کی سمت</span>
+                <select id="posterAlign">
+                  <option value="center">درمیان</option>
+                  <option value="right">دائیں</option>
+                  <option value="left">بائیں</option>
+                </select>
+              </label>
+              <label class="f"><span>عنوان کا اثر</span>
+                <select id="posterEffect">
+                  <option value="none">عام</option>
+                  <option value="shadow">سایہ</option>
+                  <option value="stroke">بارڈر (آؤٹ لائن)</option>
+                  <option value="gold">سنہرا</option>
+                  <option value="threed">تھری ڈی</option>
+                </select>
+              </label>
+            </div>
+            <div class="grid2" style="gap:12px">
+              <label class="f"><span>عنوان کا سائز: <b class="ltr" id="posterTitleSizeVal">100%</b></span>
+                <input type="range" id="posterTitleSize" min="65" max="150" value="100">
+              </label>
+              <label class="f"><span>تفصیل کا سائز: <b class="ltr" id="posterSubSizeVal">100%</b></span>
+                <input type="range" id="posterSubSize" min="65" max="140" value="100">
+              </label>
+            </div>
+            <div class="color-row">
+              <label for="posterTitleColor" style="font-weight:600">عنوان کا رنگ</label>
+              <input type="color" id="posterTitleColor" value="#ffc978">
+              <button type="button" class="copy-btn" id="posterColorReset" style="margin-top:0">اصل رنگ واپس</button>
+            </div>
+
+            <p class="ctl-h">پس منظر منتخب کریں <span class="muted small">(24 رنگ)</span> — <span id="posterThemeName">سبز</span></p>
+            <div class="swatches" id="posterSwatches"></div>
+
+            <p class="ctl-h">اپنی تصویر پس منظر میں لگائیں</p>
+            <label class="file-drop" style="min-height:84px;padding:16px">
+              <input type="file" id="posterPhoto" accept="image/*">
+              <strong>تصویر منتخب کریں</strong>
+              <span class="muted small" id="posterPhotoName">ابھی کوئی تصویر نہیں لگی</span>
+            </label>
+            <label class="f" style="margin-top:12px"><span>تصویر پر اندھیرا: <b class="ltr" id="posterOverlayVal">45%</b></span>
+              <input type="range" id="posterOverlay" min="0" max="85" value="45">
+            </label>
+            <div class="actions" style="margin-top:4px">
+              <button type="button" class="btn soft" id="posterPhotoRemove" disabled>تصویر ہٹائیں</button>
+              <button type="button" class="btn soft" id="posterShuffle">نیا انداز آزمائیں</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="poster-preview" id="posterPreviewWrap">
+              <canvas id="posterCanvas" width="1080" height="1080" class="preview-img" aria-label="پوسٹر کا نمونہ"></canvas>
+              <p class="small muted" id="posterSizeInfo" style="text-align:center;margin-top:8px"></p>
+              <div class="actions" style="justify-content:center">
+                <button type="button" class="btn amber" id="posterDl">PNG ڈاؤن لوڈ کریں</button>
+                <button type="button" class="btn" id="posterDlJpg">JPG ڈاؤن لوڈ کریں</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- installment -->
+      <div class="panel" id="panel-installment">
+        <h3>قسط کیلکولیٹر</h3>
+        <p class="hint">قیمت، پیشگی ادائیگی اور مہینے لکھیں۔ اگر قسط پر اضافی رقم لگتی ہے تو وہ فیصد بھی لکھ دیں۔</p>
+        <div class="grid2">
+          <div>
+            <label class="f"><span>کل قیمت (روپے)</span>
+              <input type="number" class="num" id="insPrice" value="60000" min="0">
+            </label>
+            <label class="f"><span>پیشگی ادائیگی / ایڈوانس (روپے)</span>
+              <input type="number" class="num" id="insAdvance" value="15000" min="0">
+            </label>
+            <div class="grid2" style="gap:12px">
+              <label class="f"><span>مہینے</span>
+                <input type="number" class="num" id="insMonths" value="12" min="1" max="60">
+              </label>
+              <label class="f"><span>اضافی فیصد (اگر ہو)</span>
+                <input type="number" class="num" id="insPct" value="0" min="0" max="200" step="0.5">
+              </label>
+            </div>
+          </div>
+          <div>
+            <div class="result" id="insResult"></div>
+            <div class="schedule" id="insSchedule"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- amount in words -->
+      <div class="panel" id="panel-words">
+        <h3>رقم الفاظ میں</h3>
+        <p class="hint">رقم لکھیں، اردو الفاظ میں لکھی ہوئی شکل فوراً مل جائے گی۔ چیک، رسید اور معاہدے کے لیے مفید۔</p>
+        <div class="grid2">
+          <div>
+            <label class="f"><span>رقم (روپے)</span>
+              <input type="number" class="num" id="wordsNum" value="125500" min="0" max="999999999">
+            </label>
+            <div class="actions">
+              <button type="button" class="btn soft" id="wordsCopy">الفاظ کاپی کریں</button>
+            </div>
+          </div>
+          <div class="result"><div class="big" id="wordsOut" style="font-size:1.3rem"></div></div>
+        </div>
+      </div>
+
+      <!-- counter -->
+      <div class="panel" id="panel-counter">
+        <h3>الفاظ گنیں</h3>
+        <p class="hint">متن یہاں لکھیں یا چسپاں کریں، گنتی خود بخود ہوتی جائے گی۔</p>
+        <div class="grid2">
+          <label class="f"><span>آپ کا متن</span>
+            <textarea id="counterText" placeholder="یہاں متن لکھیں…" style="min-height:180px"></textarea>
+          </label>
+          <div class="result">
+            <div class="rows">
+              <div class="r"><span>الفاظ</span><b class="ltr" id="cWords">0</b></div>
+              <div class="r"><span>حروف (خالی جگہ سمیت)</span><b class="ltr" id="cChars">0</b></div>
+              <div class="r"><span>حروف (خالی جگہ کے بغیر)</span><b class="ltr" id="cCharsNo">0</b></div>
+              <div class="r"><span>جملے</span><b class="ltr" id="cSent">0</b></div>
+              <div class="r"><span>سطریں</span><b class="ltr" id="cLines">0</b></div>
+              <div class="r"><span>پڑھنے کا اندازاً وقت</span><b id="cTime">0 سیکنڈ</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- password -->
+      <div class="panel" id="panel-password">
+        <h3>مضبوط پاس ورڈ بنائیں</h3>
+        <p class="hint">لمبا پاس ورڈ زیادہ محفوظ ہوتا ہے۔ ہر اکاؤنٹ کے لیے الگ پاس ورڈ رکھیں اور کہیں محفوظ جگہ لکھ لیں۔</p>
+        <div class="grid2">
+          <div>
+            <label class="f"><span>لمبائی: <b class="ltr" id="passLenVal">14</b> حروف</span>
+              <input type="range" id="passLen" min="8" max="32" value="14">
+            </label>
+            <label class="check"><input type="checkbox" id="passUpper" checked> بڑے انگریزی حروف (A-Z)</label>
+            <label class="check"><input type="checkbox" id="passDigits" checked> ہندسے (0-9)</label>
+            <label class="check"><input type="checkbox" id="passSymbols" checked> علامات (!@#$)</label>
+            <div class="actions">
+              <button type="button" class="btn" id="passGo">نیا پاس ورڈ بنائیں</button>
+              <button type="button" class="btn amber" id="passCopy">کاپی کریں</button>
+            </div>
+          </div>
+          <div class="result">
+            <div class="pass-out" id="passOut">—</div>
+            <p class="small muted" id="passStrength" style="margin-top:8px"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- passport photo -->
+      <div class="panel" id="panel-passport">
+        <h3>پاسپورٹ سائز تصویر بنائیں</h3>
+        <p class="hint">تصویر منتخب کریں، زوم اور جگہ درست کریں کہ چہرہ درمیان میں آ جائے، پھر ایک تصویر یا چھ کاپیوں والی شیٹ ڈاؤن لوڈ کریں۔</p>
+        <div class="grid2">
+          <div>
+            <label class="file-drop">
+              <input type="file" id="ppFile" accept="image/*">
+              <strong>تصویر منتخب کریں</strong>
+              <span class="muted small" id="ppFileName">ابھی کوئی تصویر منتخب نہیں</span>
+            </label>
+            <label class="f" style="margin-top:14px"><span>زوم</span>
+              <input type="range" id="ppZoom" min="100" max="300" value="100">
+            </label>
+            <div class="grid2" style="gap:12px">
+              <label class="f"><span>دائیں بائیں</span>
+                <input type="range" id="ppX" min="-100" max="100" value="0">
+              </label>
+              <label class="f"><span>اوپر نیچے</span>
+                <input type="range" id="ppY" min="-100" max="100" value="0">
+              </label>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn" id="ppDl" disabled>ایک تصویر ڈاؤن لوڈ کریں</button>
+              <button type="button" class="btn amber" id="ppSheet" disabled>چھ کاپیوں کی شیٹ</button>
+            </div>
+            <p class="small muted" style="margin-top:10px">سائز <span class="ltr">35 × 45</span> ملی میٹر رکھا گیا ہے، جو عام فارموں میں چلتا ہے۔ پس منظر اصل تصویر کا ہی رہے گا، اس لیے سادہ دیوار کے سامنے لی گئی تصویر بہتر رہے گی۔</p>
+          </div>
+          <div style="display:grid;place-items:start center">
+            <canvas id="ppCanvas" width="413" height="531" class="preview-img" style="width:min(280px,100%)" aria-label="پاسپورٹ تصویر کا نمونہ"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- receipt -->
+      <div class="panel" id="panel-receipt">
+        <h3>رسید / بل بنائیں</h3>
+        <p class="hint">دکان کا نام اور چیزیں لکھیں، کل رقم خود جمع ہو گی۔ رسید کی تصویر ڈاؤن لوڈ کر کے گاہک کو واٹس ایپ پر بھیج دیں۔</p>
+        <div class="grid2">
+          <div>
+            <label class="f"><span>دکان / کاروبار کا نام</span>
+              <input type="text" id="recShop" value="میری دکان" maxlength="50">
+            </label>
+            <div class="grid2" style="gap:12px">
+              <label class="f"><span>گاہک کا نام</span>
+                <input type="text" id="recCustomer" placeholder="نام لکھیں" maxlength="40">
+              </label>
+              <label class="f"><span>فون نمبر (اختیاری)</span>
+                <input type="text" class="num" id="recPhone" placeholder="0300-1234567" maxlength="20">
+              </label>
+            </div>
+            <span style="font-weight:600">چیزیں</span>
+            <div id="recItems" style="margin-top:6px"></div>
+            <div class="actions" style="margin-top:6px">
+              <button type="button" class="btn soft" id="recAdd">+ ایک اور چیز</button>
+            </div>
+            <label class="f" style="margin-top:14px"><span>وصول شدہ رقم (روپے)</span>
+              <input type="number" class="num" id="recPaid" value="0" min="0">
+            </label>
+            <div class="result" id="recResult"></div>
+            <div class="actions">
+              <button type="button" class="btn amber" id="recDl">رسید ڈاؤن لوڈ کریں</button>
+            </div>
+          </div>
+          <div>
+            <canvas id="recCanvas" width="900" height="1200" class="preview-img" style="width:100%" aria-label="رسید کا نمونہ"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- whatsapp link -->
+      <div class="panel" id="panel-whatsapp">
+        <h3>واٹس ایپ لنک بنائیں</h3>
+        <p class="hint">اپنا نمبر اور چاہیں تو پہلے سے لکھا پیغام دیں۔ یہ لنک فیس بک پوسٹ، پوسٹر یا دکان کے بورڈ پر لگائیں، گاہک دباتے ہی آپ کی چیٹ میں آ جائے گا۔</p>
+        <div class="grid2">
+          <div>
+            <label class="f"><span>واٹس ایپ نمبر</span>
+              <input type="text" class="num" id="waPhone" placeholder="0300-1234567">
+            </label>
+            <label class="f"><span>پہلے سے لکھا پیغام (اختیاری)</span>
+              <textarea id="waMsg" style="min-height:84px" placeholder="السلام علیکم! مجھے اس چیز کی قیمت معلوم کرنی ہے۔"></textarea>
+            </label>
+            <div class="result"><div class="link-out" id="waOut">نمبر لکھیں، لنک یہاں بن جائے گا۔</div></div>
+            <div class="actions">
+              <button type="button" class="btn" id="waCopy">لنک کاپی کریں</button>
+              <a class="btn soft" id="waOpen" href="#" target="_blank" rel="noopener" style="display:none">لنک آزمائیں</a>
+            </div>
+          </div>
+          <div>
+            <div id="waQrBox" style="display:grid;place-items:center;padding:18px;background:#fff;border-radius:16px;border:1px solid var(--line);min-height:200px">
+              <p class="muted">لنک کا <span class="ltr">QR</span> کوڈ یہاں بنے گا۔</p>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn amber" id="waQrDl" disabled><span class="ltr">QR</span>&nbsp;تصویر ڈاؤن لوڈ کریں</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- age -->
+      <div class="panel" id="panel-age">
+        <h3>عمر کیلکولیٹر</h3>
+        <p class="hint">تاریخِ پیدائش منتخب کریں۔ فارم میں عمر لکھنی ہو یا بچے کی داخلے کی اہلیت جاننی ہو، یہ کام آئے گا۔</p>
+        <div class="grid2">
+          <label class="f"><span>تاریخِ پیدائش</span>
+            <input type="date" class="num" id="ageDob">
+          </label>
+          <div class="result" id="ageResult"><p class="muted">تاریخ منتخب کریں، عمر یہاں نظر آئے گی۔</p></div>
+        </div>
+      </div>
+
+      <!-- zakat -->
+      <div class="panel" id="panel-zakat">
+        <h3>زکوٰۃ کیلکولیٹر</h3>
+        <p class="hint">جو مال آپ کے پاس سال بھر رہا ہو اس کی موجودہ قیمت لکھیں۔ کل قابلِ زکوٰۃ مال پر ڈھائی فیصد (<span class="ltr">2.5%</span>) زکوٰۃ بنتی ہے۔</p>
+        <div class="grid2">
+          <div>
+            <label class="f"><span>نقد رقم اور بینک بیلنس (روپے)</span>
+              <input type="number" class="num zak-in" id="zakCash" value="0" min="0">
+            </label>
+            <label class="f"><span>سونے کی موجودہ قیمت (روپے)</span>
+              <input type="number" class="num zak-in" id="zakGold" value="0" min="0">
+            </label>
+            <label class="f"><span>چاندی کی موجودہ قیمت (روپے)</span>
+              <input type="number" class="num zak-in" id="zakSilver" value="0" min="0">
+            </label>
+            <label class="f"><span>کاروباری سامان کی قیمت (روپے)</span>
+              <input type="number" class="num zak-in" id="zakGoods" value="0" min="0">
+            </label>
+            <label class="f"><span>دوسروں سے لینا ہے (روپے)</span>
+              <input type="number" class="num zak-in" id="zakRecv" value="0" min="0">
+            </label>
+            <label class="f"><span>دوسروں کو دینا ہے / قرض (روپے)</span>
+              <input type="number" class="num zak-in" id="zakDebt" value="0" min="0">
+            </label>
+          </div>
+          <div>
+            <div class="result" id="zakResult"></div>
+            <p class="small muted" style="margin-top:12px">یہ حساب عام رہنمائی کے لیے ہے۔ نصاب ساڑھے سات تولے سونا یا ساڑھے باون تولے چاندی کی قیمت کے برابر مال پر ہوتا ہے۔ اپنے خاص معاملے میں کسی مستند عالم سے ضرور پوچھ لیں۔</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- percent -->
+      <div class="panel" id="panel-percent">
+        <h3>فیصد، رعایت اور منافع</h3>
+        <p class="hint">دکان کی سیل ہو یا خریداری، رعایت کے بعد اصل قیمت فوراً جانیں۔ نیچے منافع کا حساب بھی ہے۔</p>
+        <div class="grid2">
+          <div>
+            <label class="f"><span>اصل قیمت (روپے)</span>
+              <input type="number" class="num" id="pctPrice" value="5000" min="0">
+            </label>
+            <label class="f"><span>فیصد</span>
+              <input type="number" class="num" id="pctVal" value="20" min="0" max="500" step="0.5">
+            </label>
+            <div class="result" id="pctResult"></div>
+          </div>
+          <div>
+            <label class="f"><span>خرید قیمت (روپے)</span>
+              <input type="number" class="num" id="prfBuy" value="4000" min="0">
+            </label>
+            <label class="f"><span>فروخت قیمت (روپے)</span>
+              <input type="number" class="num" id="prfSell" value="5000" min="0">
+            </label>
+            <div class="result" id="prfResult"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- unit converter -->
+      <div class="panel" id="panel-unit">
+        <h3>یونٹ کنورٹر</h3>
+        <p class="hint">زمین، وزن، لمبائی اور درجہ حرارت کی اکائیاں آپس میں بدلیں۔ ایک مرلہ <span class="ltr">272.25</span> مربع فٹ کا مانا گیا ہے۔</p>
+        <div class="grid2">
+          <div>
+            <label class="f"><span>قسم</span>
+              <select id="unitCat">
+                <option value="area">رقبہ (مرلہ، کنال، ایکڑ)</option>
+                <option value="weight">وزن (من، تولہ، کلو)</option>
+                <option value="length">لمبائی (کلومیٹر، میل، فٹ)</option>
+                <option value="temp">درجہ حرارت</option>
+              </select>
+            </label>
+            <label class="f"><span>مقدار</span>
+              <input type="number" class="num" id="unitVal" value="1" step="any">
+            </label>
+            <div class="grid2" style="gap:12px">
+              <label class="f"><span>سے</span><select id="unitFrom"></select></label>
+              <label class="f"><span>میں بدلیں</span><select id="unitTo"></select></label>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn soft" id="unitSwap">الٹا کر دیں ⇄</button>
+            </div>
+          </div>
+          <div class="result" id="unitResult"></div>
+        </div>
+      </div>
+
+      <!-- date calculator -->
+      <div class="panel" id="panel-datecalc">
+        <h3>تاریخ کیلکولیٹر</h3>
+        <p class="hint">قسط کی آخری تاریخ، وعدے کے دن یا کسی کام کی مدت — دو تاریخوں کا فرق اور دن جوڑنے کا حساب یہاں ہے۔</p>
+        <div class="grid2">
+          <div>
+            <label class="f"><span>پہلی تاریخ</span>
+              <input type="date" class="num" id="dateA">
+            </label>
+            <label class="f"><span>دوسری تاریخ</span>
+              <input type="date" class="num" id="dateB">
+            </label>
+            <div class="result" id="dateDiff"><p class="muted">دونوں تاریخیں منتخب کریں۔</p></div>
+          </div>
+          <div>
+            <label class="f"><span>پہلی تاریخ میں کتنے دن جوڑیں؟</span>
+              <input type="number" class="num" id="dateAdd" value="30" step="1">
+            </label>
+            <div class="result" id="dateAddOut"><p class="muted">پہلی تاریخ منتخب کریں۔</p></div>
+            <p class="small muted" style="margin-top:10px">منفی عدد لکھیں تو اتنے دن پہلے کی تاریخ مل جائے گی۔</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= LEARN ================= -->
+  <section id="learn">
+    <div class="sec-head">
+      <h2><span class="ltr">AI</span> سیکھیں — آسان اردو میں</h2>
+      <p>کوئی مشکل انگریزی نہیں۔ ہر سبق چند منٹ کا ہے، اور ہر سبق کے ساتھ تیار پرامپٹ دیا گیا ہے جسے کاپی کر کے فوراً آزمایا جا سکتا ہے۔</p>
+    </div>
+
+    <details class="lesson" open>
+      <summary><span class="n ltr">1</span> <span class="ltr">AI</span>&nbsp;ہے کیا؟ سادہ الفاظ میں <span class="chev" aria-hidden="true">▾</span></summary>
+      <div class="body">
+        <p><span class="ltr">AI</span> یعنی مصنوعی ذہانت، ایک ایسا کمپیوٹر پروگرام ہے جو آپ کی بات سمجھ کر جواب دیتا ہے۔ آپ اسے اردو میں لکھ کر کہہ سکتے ہیں کہ خط لکھ دو، حساب کر دو، تصویر بنا دو یا کوئی بات سمجھا دو — اور وہ چند لمحوں میں کر دیتا ہے۔</p>
+        <p>اسے ایک تیز اور پڑھا لکھا مددگار سمجھیں جو ہر وقت حاضر ہے۔ فیصلہ ہمیشہ آپ کا ہوتا ہے، <span class="ltr">AI</span> صرف کام آسان کرتا ہے۔</p>
+        <div class="prompt-box">
+          <div class="lbl">ابھی آزمائیں</div>
+          <p class="prompt-text">مجھے آسان اردو میں بتاؤ کہ تم میرے روزمرہ کے کون کون سے کاموں میں مدد کر سکتے ہو؟ پانچ مثالیں دو۔</p>
+          <button type="button" class="copy-btn" data-copy>پرامپٹ کاپی کریں</button>
+        </div>
+      </div>
+    </details>
+
+    <details class="lesson">
+      <summary><span class="n ltr">2</span> کون سا <span class="ltr">AI</span>&nbsp;استعمال کریں؟ <span class="chev" aria-hidden="true">▾</span></summary>
+      <div class="body">
+        <ul>
+          <li><b class="ltr">Muse</b> — آپ کا ذاتی مددگار جو فیس بک، واٹس ایپ، تصاویر، ویڈیوز اور ویب سائٹ جیسے کام خود کر کے دیتا ہے۔</li>
+          <li><b class="ltr">ChatGPT</b> — سوال جواب، لکھائی اور مشورے کے لیے مشہور ہے۔</li>
+          <li><b class="ltr">Google Gemini</b> — گوگل کا <span class="ltr">AI</span>، تصاویر بنانے اور تلاش کے ساتھ جڑا ہوا۔</li>
+          <li><b class="ltr">Claude</b> — لمبی لکھائی اور دستاویزات سمجھنے میں اچھا ہے۔</li>
+        </ul>
+        <p>شروع میں ایک ہی کافی ہے۔ جب عادت بن جائے تو مختلف کاموں کے لیے مختلف <span class="ltr">AI</span> آزمائیں۔</p>
+        <div class="prompt-box">
+          <div class="lbl">ابھی آزمائیں</div>
+          <p class="prompt-text">میں موبائل کی دکان چلاتا ہوں۔ بتاؤ AI میرے کاروبار میں کن پانچ طریقوں سے مدد کر سکتا ہے؟ آسان اردو میں، مثال کے ساتھ۔</p>
+          <button type="button" class="copy-btn" data-copy>پرامپٹ کاپی کریں</button>
+        </div>
+      </div>
+    </details>
+
+    <details class="lesson">
+      <summary><span class="n ltr">3</span> اچھا پرامپٹ کیسے لکھیں؟ <span class="chev" aria-hidden="true">▾</span></summary>
+      <div class="body">
+        <p>پرامپٹ یعنی <span class="ltr">AI</span> کو دی گئی ہدایت۔ جتنی واضح ہدایت، اتنا اچھا جواب۔ تین باتیں یاد رکھیں:</p>
+        <ul>
+          <li><b>کام بتائیں:</b> کیا چاہیے؟ خط، فہرست، اشتہار، حساب؟</li>
+          <li><b>تفصیل دیں:</b> کس کے لیے ہے، کتنا لمبا ہو، کس زبان میں ہو؟</li>
+          <li><b>مثال دیں:</b> اگر انداز خاص چاہیے تو ایک مثال بھی دے دیں۔</li>
+        </ul>
+        <p>کمزور پرامپٹ: ”اشتہار لکھ دو۔“<br>مضبوط پرامپٹ: ”میری موبائل دکان کے لیے فیس بک اشتہار لکھو۔ اردو میں ہو، تین سطروں کا ہو، آسان اقساط اور واٹس ایپ نمبر کا ذکر ہو، انداز دوستانہ ہو۔“</p>
+        <div class="prompt-box">
+          <div class="lbl">ابھی آزمائیں</div>
+          <p class="prompt-text">میرے لیے ایک پیشہ ورانہ CV کا خاکہ بناؤ۔ میں نے میٹرک کیا ہے، موبائل مرمت کا تین سال کا تجربہ ہے، اور میں اردو اور پنجابی بولتا ہوں۔</p>
+          <button type="button" class="copy-btn" data-copy>پرامپٹ کاپی کریں</button>
+        </div>
+      </div>
+    </details>
+
+    <details class="lesson">
+      <summary><span class="n ltr">4</span> روزمرہ زندگی میں <span class="ltr">AI</span> <span class="chev" aria-hidden="true">▾</span></summary>
+      <div class="body">
+        <ul>
+          <li><b>ای میل اور پیغام:</b> سرکاری یا کاروباری ای میل چند لمحوں میں تیار۔</li>
+          <li><b>انٹرویو کی تیاری:</b> عام سوالات کی مشق اور جواب بہتر بنانا۔</li>
+          <li><b>انگریزی آسان بنائیں:</b> مشکل انگریزی کا اردو ترجمہ اور مطلب۔</li>
+          <li><b>بچوں کی پڑھائی:</b> مشکل سوال آسان الفاظ میں سمجھانا۔</li>
+          <li><b>تصویر بہتر بنانا:</b> پرانی تصویر صاف کرنا، پس منظر بدلنا۔</li>
+        </ul>
+        <div class="prompt-box">
+          <div class="lbl">ابھی آزمائیں</div>
+          <p class="prompt-text">مجھے انٹرویو کی تیاری کراؤ۔ تم انٹرویو لینے والے بنو، ایک ایک کر کے سوال پوچھو، اور میرے جواب پر مشورہ بھی دو۔</p>
+          <button type="button" class="copy-btn" data-copy>پرامپٹ کاپی کریں</button>
+        </div>
+      </div>
+    </details>
+
+    <details class="lesson">
+      <summary><span class="n ltr">5</span> کاروبار اور دکان کے لیے <span class="ltr">AI</span> <span class="chev" aria-hidden="true">▾</span></summary>
+      <div class="body">
+        <ul>
+          <li><b>اشتہار اور پوسٹر:</b> آفر کی پوسٹ، قیمت کی فہرست، بینر۔</li>
+          <li><b>گاہک کو جواب:</b> واٹس ایپ پر شائستہ اور پیشہ ورانہ جواب۔</li>
+          <li><b>کھاتہ اور حساب:</b> قسط، منافع اور اخراجات کا حساب۔</li>
+          <li><b>سوشل میڈیا:</b> ہفتے بھر کی پوسٹوں کا منصوبہ ایک ساتھ۔</li>
+        </ul>
+        <div class="prompt-box">
+          <div class="lbl">ابھی آزمائیں</div>
+          <p class="prompt-text">میری دکان کے لیے سات دن کا فیس بک کنٹینٹ پلان بناؤ۔ ہر دن ایک پوسٹ کا موضوع، عنوان اور مختصر متن اردو میں دو۔</p>
+          <button type="button" class="copy-btn" data-copy>پرامپٹ کاپی کریں</button>
+        </div>
+      </div>
+    </details>
+
+    <details class="lesson">
+      <summary><span class="n ltr">6</span> احتیاطیں — یہ ضرور یاد رکھیں <span class="chev" aria-hidden="true">▾</span></summary>
+      <div class="body">
+        <ul>
+          <li><b class="ltr">AI</b> کبھی کبھی غلط بات بھی اعتماد سے کہہ دیتا ہے۔ اہم معلومات خود بھی جانچ لیں۔</li>
+          <li>اپنا پاس ورڈ، شناختی کارڈ نمبر یا بینک کی تفصیل کسی <span class="ltr">AI</span> چیٹ میں نہ لکھیں۔</li>
+          <li>قیمت، تاریخ اور قانون جیسی بدلتی معلومات تازہ ذریعے سے تصدیق کریں۔</li>
+          <li>دوسروں کی تصویر یا لکھائی کو اپنی کہہ کر استعمال نہ کریں۔</li>
+        </ul>
+        <div class="prompt-box">
+          <div class="lbl">ابھی آزمائیں</div>
+          <p class="prompt-text">اس جواب کی اہم باتیں الگ الگ لکھ کر دو تاکہ میں خود ان کی تصدیق کر سکوں، اور بتاؤ کہاں غلطی کا امکان زیادہ ہے۔</p>
+          <button type="button" class="copy-btn" data-copy>پرامپٹ کاپی کریں</button>
+        </div>
+      </div>
+    </details>
+
+    <details class="lesson">
+      <summary><span class="n ltr">7</span> تصویر اور پوسٹر <span class="ltr">AI</span>&nbsp;سے بنوائیں <span class="chev" aria-hidden="true">▾</span></summary>
+      <div class="body">
+        <p>آج کل <span class="ltr">AI</span> صرف لکھتا نہیں، تصویر بھی بنا دیتا ہے۔ دکان کا اشتہار، فیس بک پوسٹ کی تصویر یا بچوں کی کہانی کی تصویر — بس لکھ کر بتا دیں کہ کیا چاہیے۔</p>
+        <ul>
+          <li><b>منظر واضح بتائیں:</b> کون، کہاں، کیا کر رہا ہے؟</li>
+          <li><b>انداز بتائیں:</b> اصل تصویر جیسا، کارٹون جیسا یا پوسٹر جیسا؟</li>
+          <li><b>رنگ اور روشنی:</b> دن کی روشنی، گرم رنگ، سادہ پس منظر۔</li>
+          <li>پہلی تصویر پسند نہ آئے تو کہیں: ”یہی تصویر، مگر پس منظر سادہ کر دو۔“</li>
+        </ul>
+        <div class="prompt-box">
+          <div class="lbl">ابھی آزمائیں</div>
+          <p class="prompt-text">میری موبائل دکان کے لیے ایک پرکشش اشتہاری تصویر بناؤ۔ روشن دکان، شیشے کے کاؤنٹر میں نئے موبائل فون، خوش گاہک، دن کی روشنی، اصل تصویر جیسا انداز۔ تصویر میں کوئی لکھائی نہ ہو۔</p>
+          <button type="button" class="copy-btn" data-copy>پرامپٹ کاپی کریں</button>
+        </div>
+      </div>
+    </details>
+
+    <details class="lesson">
+      <summary><span class="n ltr">8</span> موبائل سے کمائی کا آغاز <span class="chev" aria-hidden="true">▾</span></summary>
+      <div class="body">
+        <p><span class="ltr">AI</span> سیکھنا صرف شوق نہیں، روزگار کا ذریعہ بھی بن سکتا ہے۔ شروع میں بڑی کمائی کا وعدہ کوئی نہیں کر سکتا، مگر یہ راستے عام آدمی کے لیے کھلے ہیں:</p>
+        <ul>
+          <li><b>دکانوں کے لیے پوسٹر اور اشتہار:</b> مقامی دکانوں کو فیس بک پوسٹیں بنا کر دیں۔</li>
+          <li><b><span class="ltr">CV</span> اور درخواستیں:</b> نوکری تلاش کرنے والوں کی مدد کریں۔</li>
+          <li><b>سوشل میڈیا مواد:</b> پیج چلانے والوں کے لیے عنوان اور متن لکھیں۔</li>
+          <li><b>اپنا پیج یا ویب سائٹ:</b> جیسے یہ ویب سائٹ — پہلے لوگ جمع کریں، کمائی بعد میں آتی ہے۔</li>
+        </ul>
+        <p>اصل اصول ایک ہی ہے: پہلے مہارت، پھر اعتماد، پھر کمائی۔ جلدی امیر ہونے کے وعدوں سے بچیں۔</p>
+        <div class="prompt-box">
+          <div class="lbl">ابھی آزمائیں</div>
+          <p class="prompt-text">میں موبائل سے AI استعمال کر کے گھر بیٹھے کام شروع کرنا چاہتا ہوں۔ میرے پاس دن میں دو گھنٹے ہیں۔ پہلے تیس دن کا آسان منصوبہ بناؤ: کیا سیکھوں، کہاں مشق کروں اور پہلا گاہک کیسے تلاش کروں؟</p>
+          <button type="button" class="copy-btn" data-copy>پرامپٹ کاپی کریں</button>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ================= PROMPTS ================= -->
+  <section id="prompts">
+    <div class="sec-head">
+      <h2>تیار پرامپٹس — کاپی کریں، استعمال کریں</h2>
+      <p>یہ پرامپٹس <span class="ltr">Muse</span>، <span class="ltr">ChatGPT</span>، <span class="ltr">Gemini</span> اور <span class="ltr">Claude</span> سب میں چلتے ہیں۔ کاپی کر کے اپنی تفصیل بدل لیں۔</p>
+    </div>
+    <div class="chips" id="promptChips">
+      <button type="button" class="chip sel" data-cat="all">تمام</button>
+      <button type="button" class="chip" data-cat="business">کاروبار</button>
+      <button type="button" class="chip" data-cat="job">نوکری</button>
+      <button type="button" class="chip" data-cat="study">تعلیم</button>
+      <button type="button" class="chip" data-cat="daily">روزمرہ</button>
+    </div>
+    <div class="prompt-grid" id="promptGrid"></div>
+  </section>
+
+  <!-- ================= ROADMAP ================= -->
+  <section id="roadmap">
+    <div class="sec-head">
+      <h2>اس ویب سائٹ کا اگلا منصوبہ</h2>
+      <p>یہ پہلا نمونہ ہے۔ اصل ویب سائٹ <span class="ltr">GitHub</span> پر رکھی جائے گی، جہاں اس کا کوڈ محفوظ رہتا ہے اور وہیں سے مفت آن لائن بھی ہو جاتی ہے۔</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="n ltr">1</div>
+        <h3><span class="ltr">GitHub</span> پر کوڈ محفوظ</h3>
+        <p>ویب سائٹ کا سارا کوڈ آپ کے <span class="ltr">GitHub</span> اکاؤنٹ میں رہے گا، جیسے دکان کا کھاتہ۔ ہر تبدیلی کا پرانا ریکارڈ بھی محفوظ رہتا ہے، کچھ ضائع نہیں ہوتا۔</p>
+      </div>
+      <div class="step">
+        <div class="n ltr">2</div>
+        <h3>مفت آن لائن اشاعت</h3>
+        <p><span class="ltr">GitHub Pages</span> سے ویب سائٹ مفت انٹرنیٹ پر آ جائے گی اور اس کا اپنا لنک ملے گا جو فیس بک پر بانٹا جا سکے گا۔</p>
+      </div>
+      <div class="step">
+        <div class="n ltr">3</div>
+        <h3>نئے ٹولز اور اسباق</h3>
+        <p>ہر ہفتے ایک نیا ٹول یا نیا <span class="ltr">AI</span> سبق۔ لوگ ٹولز کے لیے بار بار آئیں گے اور ساتھ <span class="ltr">AI</span> بھی سیکھیں گے۔</p>
+      </div>
+      <div class="step">
+        <div class="n ltr">4</div>
+        <h3>فیس بک سے ٹریفک</h3>
+        <p>آپ کی فیس بک پوسٹوں سے لوگ ویب سائٹ پر آئیں گے، اور ویب سائٹ سے نئے فالوورز ملیں گے۔ دونوں ایک دوسرے کو بڑھائیں گے۔</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>اردو ٹولز <span class="ltr">+</span> <span class="ltr">AI</span> سیکھیں</b> — پاکستان کے عام آدمی کے لیے، آسان اردو میں۔</p>
+    <p class="small">تمام ٹولز آپ کے اپنے آلے کے اندر چلتے ہیں؛ آپ کی فائلیں کہیں بھیجی نہیں جاتیں۔</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastText"></span></div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var fmt = function(n){ return Math.round(n).toLocaleString("en-IN"); };
+  var fmtSize = function(b){
+    if(b < 1024) return b + " B";
+    if(b < 1024*1024) return (b/1024).toFixed(1) + " KB";
+    return (b/1024/1024).toFixed(2) + " MB";
+  };
+  var toastTimer = null;
+  function toast(msg){
+    $("toastText").textContent = msg;
+    $("toast").classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ $("toast").classList.remove("show"); }, 2400);
+  }
+  function copyText(text, okMsg){
+    function done(){ toast(okMsg || "کاپی ہو گیا"); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); done(); }
+      catch(e){ toast("کاپی نہیں ہو سکا، متن خود منتخب کر لیں"); }
+      document.body.removeChild(ta);
+    }
+  }
+  function download(blob, name){
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 800);
+  }
+
+  /* ---------- tool switching ---------- */
+  var cards = document.querySelectorAll(".tool-card");
+  cards.forEach(function(card){
+    card.addEventListener("click", function(){
+      cards.forEach(function(c){ c.classList.remove("active"); });
+      card.classList.add("active");
+      document.querySelectorAll(".panel").forEach(function(p){ p.classList.remove("open"); });
+      $("panel-" + card.dataset.tool).classList.add("open");
+      $("workspace").scrollIntoView({behavior:"smooth", block:"start"});
+      if(card.dataset.tool === "poster") drawPoster();
+      if(card.dataset.tool === "receipt" && window.__drawReceipt) window.__drawReceipt();
+      if(card.dataset.tool === "passport" && window.__drawPassport) window.__drawPassport();
+    });
+  });
+
+  /* ---------- image compress ---------- */
+  var imgBitmap = null, imgOutBlob = null, imgOrigSize = 0;
+  $("imgQuality").addEventListener("input", function(){
+    $("imgQVal").textContent = this.value + "%";
+  });
+  $("imgFile").addEventListener("change", function(){
+    var f = this.files[0]; if(!f) return;
+    imgOrigSize = f.size;
+    $("imgFileName").textContent = f.name + " (" + fmtSize(f.size) + ")";
+    var url = URL.createObjectURL(f);
+    var im = new Image();
+    im.onload = function(){
+      imgBitmap = im;
+      if(im.naturalWidth < 1080) $("imgWidth").value = im.naturalWidth;
+      $("imgGo").disabled = false;
+      $("imgResult").innerHTML = "<div class='rows'>" +
+        "<div class='r'><span>اصل سائز</span><b class='ltr'>" + fmtSize(imgOrigSize) + "</b></div>" +
+        "<div class='r'><span>اصل پیمائش</span><b class='ltr'>" + im.naturalWidth + " × " + im.naturalHeight + "</b></div></div>" +
+        "<p class='muted small' style='margin-top:8px'>اب ”تصویر چھوٹی کریں“ دبائیں۔</p>";
+    };
+    im.onerror = function(){ $("imgResult").innerHTML = "<p class='err'>یہ فائل تصویر کے طور پر نہیں کھل سکی۔</p>"; };
+    im.src = url;
+  });
+  $("imgGo").addEventListener("click", function(){
+    if(!imgBitmap) return;
+    var targetW = Math.max(100, Math.min(4000, parseInt($("imgWidth").value,10) || 1080));
+    var scale = Math.min(1, targetW / imgBitmap.naturalWidth);
+    var w = Math.round(imgBitmap.naturalWidth * scale);
+    var h = Math.round(imgBitmap.naturalHeight * scale);
+    var cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+    var ctx = cv.getContext("2d");
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0,0,w,h);
+    ctx.drawImage(imgBitmap, 0, 0, w, h);
+    cv.toBlob(function(blob){
+      imgOutBlob = blob;
+      $("imgDl").disabled = false;
+      var saved = imgOrigSize ? Math.max(0, Math.round((1 - blob.size/imgOrigSize)*100)) : 0;
+      $("imgResult").innerHTML = "<div class='rows'>" +
+        "<div class='r'><span>اصل سائز</span><b class='ltr'>" + fmtSize(imgOrigSize) + "</b></div>" +
+        "<div class='r'><span>نیا سائز</span><b class='ltr'>" + fmtSize(blob.size) + "</b></div>" +
+        "<div class='r'><span>نئی پیمائش</span><b class='ltr'>" + w + " × " + h + "</b></div>" +
+        "<div class='r'><span>بچت</span><b class='ltr'>" + saved + "%</b></div></div>";
+      var pv = $("imgPreview");
+      pv.src = URL.createObjectURL(blob); pv.style.display = "block";
+      toast("تصویر تیار ہے");
+    }, "image/jpeg", parseInt($("imgQuality").value,10)/100);
+  });
+  $("imgDl").addEventListener("click", function(){
+    if(imgOutBlob) download(imgOutBlob, "choti-tasveer.jpg");
+  });
+
+  /* ---------- image to PDF ---------- */
+  var pdfFileList = [];
+  $("pdfFiles").addEventListener("change", function(){
+    pdfFileList = Array.prototype.slice.call(this.files);
+    $("pdfFileName").textContent = pdfFileList.length
+      ? pdfFileList.length + " تصویریں منتخب ہیں"
+      : "ابھی کوئی تصویر منتخب نہیں";
+    $("pdfGo").disabled = !pdfFileList.length;
+  });
+  function fileToJpeg(file){
+    return new Promise(function(resolve, reject){
+      var url = URL.createObjectURL(file);
+      var im = new Image();
+      im.onload = function(){
+        var maxW = 1240;
+        var scale = Math.min(1, maxW / im.naturalWidth);
+        var w = Math.round(im.naturalWidth * scale), h = Math.round(im.naturalHeight * scale);
+        var cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+        var ctx = cv.getContext("2d");
+        ctx.fillStyle = "#ffffff"; ctx.fillRect(0,0,w,h);
+        ctx.drawImage(im, 0, 0, w, h);
+        cv.toBlob(function(blob){
+          blob.arrayBuffer().then(function(buf){
+            resolve({bytes:new Uint8Array(buf), w:w, h:h});
+          });
+        }, "image/jpeg", 0.85);
+      };
+      im.onerror = reject;
+      im.src = url;
+    });
+  }
+  function buildPdf(pages){
+    var enc = new TextEncoder();
+    var chunks = [], offsets = [], pos = 0;
+    function push(data){
+      var b = (typeof data === "string") ? enc.encode(data) : data;
+      chunks.push(b); pos += b.length;
+    }
+    function objStart(n){ offsets[n] = pos; push(n + " 0 obj\n"); }
+    var pageW = 595, pageH = 842, margin = 36;
+    var totalObjs = 2 + pages.length * 3;
+    push("%PDF-1.4\n");
+    objStart(1); push("<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+    var kids = pages.map(function(_, i){ return (3 + i*3) + " 0 R"; }).join(" ");
+    objStart(2); push("<< /Type /Pages /Kids [" + kids + "] /Count " + pages.length + " >>\nendobj\n");
+    pages.forEach(function(pg, i){
+      var pageObj = 3 + i*3, contentObj = 4 + i*3, imgObj = 5 + i*3;
+      var availW = pageW - margin*2, availH = pageH - margin*2;
+      var s = Math.min(availW / pg.w, availH / pg.h);
+      var dw = (pg.w * s).toFixed(2), dh = (pg.h * s).toFixed(2);
+      var x = ((pageW - pg.w*s)/2).toFixed(2), y = ((pageH - pg.h*s)/2).toFixed(2);
+      objStart(pageObj);
+      push("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW + " " + pageH + "] " +
+           "/Resources << /XObject << /Im" + i + " " + imgObj + " 0 R >> >> " +
+           "/Contents " + contentObj + " 0 R >>\nendobj\n");
+      var content = "q " + dw + " 0 0 " + dh + " " + x + " " + y + " cm /Im" + i + " Do Q";
+      objStart(contentObj);
+      push("<< /Length " + content.length + " >>\nstream\n" + content + "\nendstream\nendobj\n");
+      objStart(imgObj);
+      push("<< /Type /XObject /Subtype /Image /Width " + pg.w + " /Height " + pg.h +
+           " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " +
+           pg.bytes.length + " >>\nstream\n");
+      push(pg.bytes);
+      push("\nendstream\nendobj\n");
+    });
+    var xrefPos = pos;
+    var xref = "xref\n0 " + (totalObjs + 1) + "\n0000000000 65535 f \n";
+    for(var n = 1; n <= totalObjs; n++){
+      xref += String(offsets[n]).padStart(10, "0") + " 00000 n \n";
+    }
+    xref += "trailer\n<< /Size " + (totalObjs + 1) + " /Root 1 0 R >>\nstartxref\n" + xrefPos + "\n%%EOF";
+    push(xref);
+    return new Blob(chunks, {type:"application/pdf"});
+  }
+  $("pdfGo").addEventListener("click", function(){
+    if(!pdfFileList.length) return;
+    $("pdfResult").innerHTML = "<p class='muted'>PDF بن رہی ہے…</p>";
+    Promise.all(pdfFileList.map(fileToJpeg)).then(function(pages){
+      var blob = buildPdf(pages);
+      download(blob, "tasveer.pdf");
+      $("pdfResult").innerHTML = "<div class='rows'>" +
+        "<div class='r'><span>صفحے</span><b class='ltr'>" + pages.length + "</b></div>" +
+        "<div class='r'><span>فائل کا سائز</span><b class='ltr'>" + fmtSize(blob.size) + "</b></div></div>" +
+        "<p class='muted small' style='margin-top:8px'>PDF ڈاؤن لوڈ ہو گئی ہے۔</p>";
+      toast("PDF تیار ہے");
+    }).catch(function(){
+      $("pdfResult").innerHTML = "<p class='err'>کوئی تصویر نہیں کھل سکی۔ دوسری تصویر آزمائیں۔</p>";
+    });
+  });
+
+  /* ---------- QR ---------- */
+  $("qrGo").addEventListener("click", function(){
+    var text = $("qrText").value.trim();
+    if(!text){ toast("پہلے متن یا لنک لکھیں"); return; }
+    if(typeof QRCode === "undefined"){
+      $("qrBox").innerHTML = "<p class='err'>QR بنانے والی سہولت لوڈ نہیں ہو سکی۔ انٹرنیٹ جانچ کر دوبارہ کوشش کریں۔</p>";
+      return;
+    }
+    var size = parseInt($("qrSize").value, 10);
+    $("qrBox").innerHTML = "";
+    new QRCode($("qrBox"), {text:text, width:size, height:size, correctLevel:QRCode.CorrectLevel.M});
+    $("qrDl").disabled = false;
+    toast("QR کوڈ تیار ہے");
+  });
+  $("qrDl").addEventListener("click", function(){
+    var cv = $("qrBox").querySelector("canvas");
+    var img = $("qrBox").querySelector("img");
+    if(cv){
+      cv.toBlob(function(b){ download(b, "qr-code.png"); }, "image/png");
+    } else if(img && img.src){
+      var a = document.createElement("a"); a.href = img.src; a.download = "qr-code.png";
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+  });
+
+  /* ---------- poster designer ---------- */
+  var posterThemes = [
+    {name:"سبز",       from:"#07332c", to:"#0b6e5d", accent:"#ffc978", ink:"#ffffff", pill:"rgba(255,255,255,.14)", deco:"rgba(255,255,255,.16)", pattern:"circles"},
+    {name:"نیلا",      from:"#0b2447", to:"#1565c0", accent:"#ffd54f", ink:"#ffffff", pill:"rgba(255,255,255,.14)", deco:"rgba(255,255,255,.16)", pattern:"circles"},
+    {name:"جامنی",     from:"#2d0a4e", to:"#7b1fa2", accent:"#ffcc80", ink:"#ffffff", pill:"rgba(255,255,255,.14)", deco:"rgba(255,255,255,.16)", pattern:"circles"},
+    {name:"سرخ",       from:"#4a0d0d", to:"#c62828", accent:"#ffe082", ink:"#ffffff", pill:"rgba(255,255,255,.14)", deco:"rgba(255,255,255,.16)", pattern:"circles"},
+    {name:"سنہرا",     from:"#4a2c00", to:"#d97706", accent:"#fff3e0", ink:"#ffffff", pill:"rgba(255,255,255,.14)", deco:"rgba(255,255,255,.16)", pattern:"circles"},
+    {name:"کالا سنہرا", from:"#101010", to:"#333333", accent:"#f5c542", ink:"#ffffff", pill:"rgba(255,255,255,.12)", deco:"rgba(245,197,66,.35)",  pattern:"diamonds"},
+    {name:"گلابی",     from:"#4a0e2e", to:"#c2185b", accent:"#ffd1e8", ink:"#ffffff", pill:"rgba(255,255,255,.14)", deco:"rgba(255,255,255,.20)", pattern:"dots"},
+    {name:"فیروزی",    from:"#00363a", to:"#00838f", accent:"#a7ffeb", ink:"#ffffff", pill:"rgba(255,255,255,.14)", deco:"rgba(255,255,255,.18)", pattern:"waves"},
+    {name:"نارنجی",    from:"#4e1400", to:"#e65100", accent:"#ffe0b2", ink:"#ffffff", pill:"rgba(255,255,255,.14)", deco:"rgba(255,255,255,.14)", pattern:"rays"},
+    {name:"زیتونی",    from:"#26330a", to:"#558b2f", accent:"#f0f4c3", ink:"#ffffff", pill:"rgba(255,255,255,.14)", deco:"rgba(255,255,255,.16)", pattern:"arcs"},
+    {name:"شاہی نیلا", from:"#1a0b3d", to:"#3949ab", accent:"#c5cae9", ink:"#ffffff", pill:"rgba(255,255,255,.14)", deco:"rgba(255,255,255,.45)", pattern:"stars"},
+    {name:"چاکلیٹ",    from:"#2b1608", to:"#6d4c41", accent:"#ffccbc", ink:"#ffffff", pill:"rgba(255,255,255,.14)", deco:"rgba(255,255,255,.13)", pattern:"stripes"},
+    {name:"عنابی",     from:"#2e0a12", to:"#7f1d2d", accent:"#f6c177", ink:"#ffffff", pill:"rgba(255,255,255,.12)", deco:"rgba(246,193,119,.40)", pattern:"arch"},
+    {name:"سلٹی",      from:"#16202a", to:"#455a64", accent:"#ffecb3", ink:"#ffffff", pill:"rgba(255,255,255,.12)", deco:"rgba(255,255,255,.10)", pattern:"grid"},
+    {name:"ہلکا کریم", from:"#fff8e1", to:"#ffe0b2", accent:"#8d5a00", ink:"#3e2723", pill:"rgba(62,39,35,.10)",   deco:"rgba(141,90,0,.18)",    pattern:"circles", light:true},
+    {name:"ہلکا سبز",  from:"#e8f5e9", to:"#c8e6c9", accent:"#1b5e20", ink:"#17351c", pill:"rgba(23,53,28,.10)",   deco:"rgba(27,94,32,.20)",    pattern:"waves", light:true},
+    {name:"غروب آفتاب", from:"#2b0a2e", to:"#e65100", accent:"#ffd54f", ink:"#ffffff", pill:"rgba(255,255,255,.14)", deco:"rgba(255,213,79,.25)",  pattern:"rays"},
+    {name:"شاہی سبز",  from:"#04231c", to:"#14532d", accent:"#e7c873", ink:"#ffffff", pill:"rgba(255,255,255,.12)", deco:"rgba(231,200,115,.38)", pattern:"arch"},
+    {name:"نیوی سنہرا", from:"#050f24", to:"#123a6d", accent:"#f0c75e", ink:"#ffffff", pill:"rgba(255,255,255,.12)", deco:"rgba(240,199,94,.35)",  pattern:"diamonds"},
+    {name:"آسمانی",    from:"#e3f2fd", to:"#bbdefb", accent:"#0d47a1", ink:"#102a43", pill:"rgba(13,71,161,.10)",  deco:"rgba(13,71,161,.18)",   pattern:"waves", light:true},
+    {name:"ہلکا گلابی", from:"#fff0f5", to:"#ffd6e7", accent:"#ad1457", ink:"#4a0e2e", pill:"rgba(173,20,87,.10)",  deco:"rgba(173,20,87,.20)",   pattern:"dots", light:true},
+    {name:"سمندری گہرا", from:"#001f2e", to:"#006064", accent:"#80deea", ink:"#ffffff", pill:"rgba(255,255,255,.14)", deco:"rgba(128,222,234,.28)", pattern:"waves"},
+    {name:"عنبری رات", from:"#160b2e", to:"#4a148c", accent:"#ffcc80", ink:"#ffffff", pill:"rgba(255,255,255,.14)", deco:"rgba(255,255,255,.45)", pattern:"stars"},
+    {name:"سفید سنہرا", from:"#ffffff", to:"#f3e5c3", accent:"#8d6e00", ink:"#3e2f04", pill:"rgba(141,110,0,.12)",  deco:"rgba(141,110,0,.25)",   pattern:"diamonds", light:true}
+  ];
+  var posterSizes = {
+    square:[1080,1080], portrait:[1080,1350], story:[1080,1920],
+    fb:[1200,630], yt:[1280,720], banner:[1920,640]
+  };
+  var posterSizeNames = {
+    square:"مربع پوسٹ", portrait:"پورٹریٹ پوسٹ", story:"واٹس ایپ اسٹیٹس",
+    fb:"فیس بک پوسٹ", yt:"یوٹیوب تھمب نیل", banner:"بینر / پنا فلیکس"
+  };
+  var posterFonts = {
+    nastaliq:    {family:"'Noto Nastaliq Urdu', serif", scale:1.00, lh:1.62},
+    gulzar:      {family:"'Gulzar', 'Noto Nastaliq Urdu', serif", scale:1.02, lh:1.60},
+    naskh:       {family:"'Noto Naskh Arabic', serif", scale:1.14, lh:1.48},
+    amiri:       {family:"'Amiri', serif", scale:1.20, lh:1.48},
+    scheherazade:{family:"'Scheherazade New', serif", scale:1.14, lh:1.48},
+    messiri:     {family:"'El Messiri', sans-serif", scale:1.06, lh:1.44}
+  };
+  var posterTemplates = [
+    {name:"موبائل آفر", cat:"business", badge:"خصوصی پیشکش", title:"خصوصی آفر!", sub:"تمام موبائل فونز پر آسان اقساط دستیاب ہیں۔ آج ہی رابطہ کریں۔", foot:"رابطہ: 0300-1234567", theme:0, layout:"center", size:"square", font:"nastaliq", ornament:"percent", effect:"shadow"},
+    {name:"بڑی سیل", cat:"business", badge:"سیل سیل سیل", title:"50% تک رعایت", sub:"تمام اشیا پر زبردست رعایت۔ اسٹاک ختم ہونے سے پہلے خریدیں۔", foot:"آج ہی تشریف لائیں", theme:3, layout:"ribbon", size:"square", font:"gulzar", ornament:"percent", effect:"gold"},
+    {name:"گرینڈ اوپننگ", cat:"business", badge:"خوشخبری", title:"نئی دکان کا افتتاح", sub:"آپ کی خدمت کے لیے ہم حاضر ہیں۔ افتتاحی آفرز سے فائدہ اٹھائیں۔", foot:"پتہ: مین بازار", theme:4, layout:"arch", size:"portrait", font:"nastaliq", ornament:"flower", effect:"shadow"},
+    {name:"قسطوں پر دستیاب", cat:"business", badge:"آسان اقساط", title:"قسطوں پر دستیاب", sub:"بغیر سود، آسان ماہانہ اقساط۔ شناختی کارڈ ساتھ لائیں۔", foot:"رابطہ: 0300-1234567", theme:1, layout:"side", size:"fb", font:"naskh", ornament:"percent", effect:"none"},
+    {name:"نیا اسٹاک", cat:"business", badge:"نیا مجموعہ", title:"نیا اسٹاک آ گیا", sub:"تازہ ڈیزائن اور مناسب قیمتیں۔ پسند کی چیز آج ہی منتخب کریں۔", foot:"میری دکان", theme:8, layout:"split", size:"square", font:"messiri", ornament:"star", effect:"none"},
+    {name:"جمعہ مبارک", cat:"islamic", badge:"جمعۃ المبارک", title:"جمعہ مبارک", sub:"اللہ آپ کے دن کو برکت، سکون اور خوشیوں سے بھر دے۔ آمین", foot:"دعاؤں میں یاد رکھیں", theme:17, layout:"arch", size:"square", font:"nastaliq", ornament:"mosque", effect:"gold"},
+    {name:"عید مبارک", cat:"islamic", badge:"چاند مبارک", title:"عید مبارک", sub:"آپ کو اور آپ کے اہلِ خانہ کو دل کی گہرائیوں سے عید مبارک۔", foot:"خوشیاں بانٹیں", theme:18, layout:"center", size:"square", font:"amiri", ornament:"crescent", effect:"gold"},
+    {name:"رمضان مبارک", cat:"islamic", badge:"ماہِ رمضان", title:"رمضان مبارک", sub:"روزے، نماز اور تلاوت سے اس بابرکت مہینے کو روشن کریں۔", foot:"اللہ قبول فرمائے", theme:22, layout:"arch", size:"story", font:"scheherazade", ornament:"lantern", effect:"shadow"},
+    {name:"صبح کی دعا", cat:"islamic", badge:"صبح بخیر", title:"اللہ کا شکر ہے", sub:"یا اللہ! آج کا دن ہمارے لیے خیر، برکت اور آسانی والا بنا۔ آمین", foot:"آمین کہیں", theme:21, layout:"center", size:"square", font:"nastaliq", ornament:"crescent", effect:"shadow"},
+    {name:"دعاؤں کی درخواست", cat:"islamic", badge:"دعا", title:"دعاؤں کی درخواست", sub:"اللہ ہم سب کی جائز دعائیں قبول فرمائے اور مشکلات آسان کرے۔", foot:"جزاک اللہ خیرا", theme:12, layout:"arch", size:"portrait", font:"amiri", ornament:"mosque", effect:"none"},
+    {name:"سالگرہ مبارک", cat:"greeting", badge:"مبارک ہو", title:"سالگرہ مبارک", sub:"اللہ آپ کی زندگی خوشیوں، صحت اور کامیابیوں سے بھر دے۔", foot:"بہت سی دعائیں", theme:6, layout:"center", size:"square", font:"gulzar", ornament:"flower", effect:"shadow"},
+    {name:"شادی مبارک", cat:"greeting", badge:"مبارکباد", title:"شادی مبارک", sub:"نئی زندگی کا آغاز مبارک ہو۔ اللہ جوڑے کو ہمیشہ خوش رکھے۔", foot:"دعاگو: آپ کا دوست", theme:20, layout:"arch", size:"portrait", font:"nastaliq", ornament:"flower", effect:"none"},
+    {name:"کامیابی مبارک", cat:"greeting", badge:"شاباش", title:"مبارک ہو!", sub:"آپ کی محنت رنگ لائی۔ یہ کامیابی آپ کے روشن مستقبل کی شروعات ہے۔", foot:"فخر ہے آپ پر", theme:9, layout:"ribbon", size:"square", font:"messiri", ornament:"star", effect:"shadow"},
+    {name:"نیا سال مبارک", cat:"greeting", badge:"نئی امیدیں", title:"نیا سال مبارک", sub:"نیا سال آپ کے لیے صحت، سکون اور کامیابی لے کر آئے۔", foot:"نیک تمنائیں", theme:10, layout:"center", size:"square", font:"naskh", ornament:"star", effect:"shadow"},
+    {name:"داخلے جاری ہیں", cat:"education", badge:"محدود نشستیں", title:"داخلے جاری ہیں", sub:"نئے تعلیمی سال کے لیے داخلے شروع ہیں۔ آج ہی فارم جمع کروائیں۔", foot:"رابطہ: 0300-1234567", theme:1, layout:"split", size:"portrait", font:"naskh", ornament:"book", effect:"none"},
+    {name:"AI کورس", cat:"education", badge:"مفت سیکھیں", title:"AI سیکھیں اردو میں", sub:"موبائل سے پوسٹر، ویڈیو اور کاروباری کام کروانا سیکھیں۔", foot:"آج ہی شروع کریں", theme:11, layout:"side", size:"yt", font:"messiri", ornament:"star", effect:"shadow"},
+    {name:"امتحان کی تیاری", cat:"education", badge:"محنت کریں", title:"کامیابی محنت سے ملتی ہے", sub:"روزانہ تھوڑا پڑھیں، نوٹس بنائیں اور خود پر یقین رکھیں۔", foot:"طلبہ کے لیے پیغام", theme:14, layout:"minimal", size:"square", font:"nastaliq", ornament:"book", effect:"none"},
+    {name:"اقبال کا شعر", cat:"poetry", badge:"علامہ اقبال", title:"خودی کو کر بلند اتنا", sub:"کہ ہر تقدیر سے پہلے، خدا بندے سے خود پوچھے بتا تیری رضا کیا ہے", foot:"— علامہ محمد اقبال", theme:5, layout:"quote", size:"square", font:"nastaliq", ornament:"diamond", effect:"gold"},
+    {name:"حوصلے کا قول", cat:"poetry", badge:"آج کا قول", title:"ہار نہ مانو", sub:"گر کر اٹھنے والا ہی منزل تک پہنچتا ہے۔ کوشش جاری رکھو۔", foot:"حوصلہ رکھیں", theme:13, layout:"quote", size:"portrait", font:"gulzar", ornament:"star", effect:"shadow"},
+    {name:"محنت کا قول", cat:"poetry", badge:"سنہرا قول", title:"محنت کامیابی کی کنجی ہے", sub:"جو آج محنت کرتا ہے، کل وہی سکون سے جیتا ہے۔", foot:"آج کا پیغام", theme:23, layout:"minimal", size:"square", font:"amiri", ornament:"diamond", effect:"none"},
+    {name:"دعوتِ ولیمہ", cat:"event", badge:"دعوت نامہ", title:"دعوتِ ولیمہ", sub:"آپ کی شرکت ہمارے لیے باعثِ مسرت ہوگی۔ براہ کرم وقت پر تشریف لائیں۔", foot:"منتظر: اہلِ خانہ", theme:12, layout:"arch", size:"portrait", font:"nastaliq", ornament:"flower", effect:"gold"},
+    {name:"محفل کی دعوت", cat:"event", badge:"عام دعوت", title:"عظیم الشان محفل", sub:"تمام احباب کو شرکت کی دعوت ہے۔ وقت اور مقام کے لیے رابطہ کریں۔", foot:"رابطہ: 0300-1234567", theme:17, layout:"arch", size:"square", font:"amiri", ornament:"mosque", effect:"none"},
+    {name:"کرکٹ ٹورنامنٹ", cat:"event", badge:"کھیل کا میدان", title:"کرکٹ ٹورنامنٹ", sub:"ٹیمیں رجسٹریشن کے لیے رابطہ کریں۔ جیتنے والی ٹیم کے لیے انعام!", foot:"رجسٹریشن جاری ہے", theme:9, layout:"ribbon", size:"fb", font:"messiri", ornament:"star", effect:"shadow"},
+    {name:"یوٹیوب تھمب نیل", cat:"social", badge:"نئی ویڈیو", title:"موبائل سے پیسے کمائیں؟", sub:"آسان اردو میں مکمل رہنمائی — ویڈیو ضرور دیکھیں", foot:"چینل سبسکرائب کریں", theme:3, layout:"side", size:"yt", font:"messiri", ornament:"percent", effect:"gold"},
+    {name:"واٹس ایپ اسٹیٹس", cat:"social", badge:"جمعہ مبارک", title:"جمعہ مبارک", sub:"اللہ آپ کی ہر دعا قبول فرمائے۔ آمین", foot:"دعاؤں میں یاد رکھیں", theme:0, layout:"arch", size:"story", font:"nastaliq", ornament:"mosque", effect:"shadow"},
+    {name:"دکان کا بینر", cat:"social", badge:"خوش آمدید", title:"میری دکان", sub:"موبائل، اسیسریز اور آسان اقساط — سب کچھ ایک ہی جگہ", foot:"رابطہ: 0300-1234567", theme:18, layout:"side", size:"banner", font:"naskh", ornament:"star", effect:"none"}
+  ];
+  var posterState = {
+    theme:0, layout:"center", size:"square", font:"nastaliq", ornament:"percent",
+    align:"center", effect:"shadow", titleScale:100, subScale:100,
+    titleColor:null, photo:null, overlay:45
+  };
+
+  function rr(ctx, x, y, w, h, r){
+    r = Math.min(r, w/2, h/2);
+    ctx.beginPath();
+    ctx.moveTo(x+r, y);
+    ctx.lineTo(x+w-r, y); ctx.arcTo(x+w, y, x+w, y+r, r);
+    ctx.lineTo(x+w, y+h-r); ctx.arcTo(x+w, y+h, x+w-r, y+h, r);
+    ctx.lineTo(x+r, y+h); ctx.arcTo(x, y+h, x, y+h-r, r);
+    ctx.lineTo(x, y+r); ctx.arcTo(x, y, x+r, y, r);
+    ctx.closePath();
+  }
+  function drawPosterPattern(ctx, t, W, H){
+    var u = Math.min(W, H), i, x, y;
+    ctx.save();
+    ctx.strokeStyle = t.deco; ctx.fillStyle = t.deco;
+    if(t.pattern === "circles"){
+      ctx.lineWidth = u*0.043;
+      ctx.beginPath(); ctx.arc(W*0.94, H*0.06, u*0.21, 0, Math.PI*2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(W*0.04, H*0.96, u*0.17, 0, Math.PI*2); ctx.stroke();
+    } else if(t.pattern === "diamonds"){
+      ctx.lineWidth = Math.max(2, u*0.003);
+      [[.11,.11,.05],[.89,.13,.065],[.13,.87,.065],[.88,.86,.05],[.5,.1,.032],[.1,.5,.032],[.9,.5,.032]].forEach(function(d){
+        [1, .55].forEach(function(k){
+          var cx = d[0]*W, cy = d[1]*H, r = d[2]*u*k;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy-r); ctx.lineTo(cx+r, cy); ctx.lineTo(cx, cy+r); ctx.lineTo(cx-r, cy);
+          ctx.closePath(); ctx.stroke();
+        });
+      });
+    } else if(t.pattern === "dots"){
+      var step = u/12;
+      for(x = step; x < W; x += step){
+        for(y = step; y < H; y += step){
+          if(x > W*.17 && x < W*.83 && y > H*.17 && y < H*.83) continue;
+          ctx.beginPath(); ctx.arc(x, y, u*0.0085, 0, Math.PI*2); ctx.fill();
+        }
+      }
+    } else if(t.pattern === "waves"){
+      ctx.lineWidth = Math.max(3, u*0.009);
+      [0,1,2].forEach(function(n){
+        [u*0.08 + n*u*0.041, H - u*0.04 - n*u*0.041].forEach(function(base){
+          ctx.beginPath();
+          for(x = 0; x <= W; x += 12){
+            y = base + Math.sin(x/W*Math.PI*4 + n) * u*0.02;
+            if(x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        });
+      });
+    } else if(t.pattern === "rays"){
+      ctx.lineWidth = u*0.024;
+      for(i = 0; i < 13; i++){
+        var a = Math.PI * (0.55 + i * 0.075);
+        ctx.beginPath();
+        ctx.moveTo(W/2, -H*0.15);
+        ctx.lineTo(W/2 + Math.cos(a)*Math.max(W,H)*1.4, -H*0.15 + Math.sin(a)*Math.max(W,H)*1.4);
+        ctx.stroke();
+      }
+    } else if(t.pattern === "arcs"){
+      ctx.lineWidth = Math.max(2, u*0.005);
+      for(i = 1; i <= 5; i++){
+        ctx.beginPath(); ctx.arc(0, H, i*u*0.102, -Math.PI/2, 0); ctx.stroke();
+        ctx.beginPath(); ctx.arc(W, 0, i*u*0.102, Math.PI/2, Math.PI); ctx.stroke();
+      }
+    } else if(t.pattern === "stars"){
+      [[.12,.14,.019],[.28,.09,.012],[.5,.13,.015],[.73,.09,.012],[.88,.16,.019],
+       [.1,.4,.012],[.9,.41,.012],[.13,.7,.015],[.87,.69,.015],[.28,.9,.012],
+       [.5,.94,.014],[.73,.9,.012],[.18,.28,.01],[.82,.29,.01]].forEach(function(s){
+        var cx = s[0]*W, cy = s[1]*H, r = s[2]*u;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy-r);
+        ctx.quadraticCurveTo(cx, cy, cx+r, cy);
+        ctx.quadraticCurveTo(cx, cy, cx, cy+r);
+        ctx.quadraticCurveTo(cx, cy, cx-r, cy);
+        ctx.quadraticCurveTo(cx, cy, cx, cy-r);
+        ctx.fill();
+      });
+    } else if(t.pattern === "stripes"){
+      ctx.lineWidth = u*0.015;
+      for(i = -4; i < 10; i++){
+        ctx.beginPath(); ctx.moveTo(W*0.7 + i*u*0.052, -u*0.04); ctx.lineTo(W*1.04 + i*u*0.052, H*0.3); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-u*0.04 + i*u*0.052, H*0.7); ctx.lineTo(W*0.3 + i*u*0.052, H*1.04); ctx.stroke();
+      }
+    } else if(t.pattern === "arch"){
+      ctx.lineWidth = Math.max(2, u*0.004);
+      [0, u*0.024].forEach(function(o){
+        ctx.beginPath();
+        ctx.moveTo(W*0.176 + o, H*0.935);
+        ctx.lineTo(W*0.176 + o, H*0.37);
+        ctx.quadraticCurveTo(W*0.176 + o, H*0.176, W/2, H*0.089 + o);
+        ctx.quadraticCurveTo(W*0.824 - o, H*0.176, W*0.824 - o, H*0.37);
+        ctx.lineTo(W*0.824 - o, H*0.935);
+        ctx.stroke();
+      });
+    } else if(t.pattern === "grid"){
+      ctx.lineWidth = Math.max(1, u*0.002);
+      var gs = u/12;
+      for(x = gs; x < W; x += gs){ ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for(y = gs; y < H; y += gs){ ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+    }
+    ctx.restore();
+  }
+  function drawOrnament(ctx, kind, cx, cy, r, color){
+    if(!kind || kind === "none") return;
+    ctx.save();
+    ctx.fillStyle = color; ctx.strokeStyle = color;
+    ctx.lineWidth = Math.max(2, r*0.07);
+    var i, a;
+    if(kind === "crescent"){
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI*2);
+      ctx.arc(cx + r*0.45, cy - r*0.28, r*0.82, 0, Math.PI*2);
+      ctx.fill("evenodd");
+      ctx.beginPath();
+      var sx = cx + r*0.85, sy = cy - r*0.75, sr = r*0.3;
+      ctx.moveTo(sx, sy - sr);
+      ctx.quadraticCurveTo(sx, sy, sx + sr, sy);
+      ctx.quadraticCurveTo(sx, sy, sx, sy + sr);
+      ctx.quadraticCurveTo(sx, sy, sx - sr, sy);
+      ctx.quadraticCurveTo(sx, sy, sx, sy - sr);
+      ctx.fill();
+    } else if(kind === "mosque"){
+      var bw = r*2.1, bh = r*0.95, by = cy + r*0.85;
+      ctx.fillRect(cx - bw/2, by - bh, bw, bh);
+      ctx.beginPath();
+      ctx.arc(cx, by - bh, r*0.62, Math.PI, 0);
+      ctx.quadraticCurveTo(cx + r*0.2, by - bh - r*0.95, cx, by - bh - r*1.15);
+      ctx.quadraticCurveTo(cx - r*0.2, by - bh - r*0.95, cx - r*0.62, by - bh);
+      ctx.fill();
+      [-1, 1].forEach(function(s){
+        var mx = cx + s*r*1.25;
+        ctx.fillRect(mx - r*0.13, by - r*1.55, r*0.26, r*1.55);
+        ctx.beginPath();
+        ctx.arc(mx, by - r*1.55, r*0.24, Math.PI, 0);
+        ctx.quadraticCurveTo(mx, by - r*2.05, mx, by - r*2.1);
+        ctx.quadraticCurveTo(mx, by - r*2.05, mx - r*0.24, by - r*1.55);
+        ctx.fill();
+        ctx.fillRect(mx - r*0.2, by - r*1.15, r*0.4, r*0.09);
+      });
+      ctx.fillRect(cx - r*0.03, by - bh - r*1.45, r*0.06, r*0.35);
+    } else if(kind === "lantern"){
+      ctx.beginPath(); ctx.arc(cx, cy, r*1.25, 0, Math.PI*2);
+      ctx.globalAlpha = 0.18; ctx.fill(); ctx.globalAlpha = 1;
+      ctx.beginPath(); ctx.moveTo(cx, cy - r*1.5); ctx.lineTo(cx, cy - r*1.05); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(cx - r*0.35, cy - r*0.72); ctx.lineTo(cx + r*0.35, cy - r*0.72);
+      ctx.lineTo(cx + r*0.62, cy + r*0.55); ctx.lineTo(cx - r*0.62, cy + r*0.55);
+      ctx.closePath(); ctx.stroke();
+      ctx.fillRect(cx - r*0.42, cy - r*1.02, r*0.84, r*0.3);
+      ctx.fillRect(cx - r*0.4, cy + r*0.55, r*0.8, r*0.22);
+      [-0.3, 0, 0.3].forEach(function(k){
+        ctx.beginPath();
+        ctx.moveTo(cx + k*r*1.15, cy - r*0.72);
+        ctx.lineTo(cx + k*r*1.9, cy + r*0.55);
+        ctx.stroke();
+      });
+      ctx.beginPath(); ctx.arc(cx, cy - r*0.05, r*0.2, 0, Math.PI*2); ctx.fill();
+    } else if(kind === "star"){
+      [0, Math.PI/4].forEach(function(rot){
+        ctx.beginPath();
+        for(i = 0; i < 4; i++){
+          a = rot + i*Math.PI/2;
+          var px = cx + Math.cos(a)*r, py = cy + Math.sin(a)*r;
+          if(i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.closePath(); ctx.stroke();
+      });
+      ctx.beginPath(); ctx.arc(cx, cy, r*0.2, 0, Math.PI*2); ctx.fill();
+    } else if(kind === "flower"){
+      for(i = 0; i < 8; i++){
+        a = i*Math.PI/4;
+        ctx.save();
+        ctx.translate(cx, cy); ctx.rotate(a);
+        ctx.beginPath();
+        ctx.ellipse(r*0.55, 0, r*0.5, r*0.26, 0, 0, Math.PI*2);
+        ctx.globalAlpha = 0.85; ctx.fill();
+        ctx.restore();
+      }
+      ctx.globalAlpha = 1;
+      ctx.beginPath(); ctx.arc(cx, cy, r*0.26, 0, Math.PI*2); ctx.fill();
+    } else if(kind === "diamond"){
+      [1, 0.62, 0.28].forEach(function(k){
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - r*k); ctx.lineTo(cx + r*k, cy);
+        ctx.lineTo(cx, cy + r*k); ctx.lineTo(cx - r*k, cy);
+        ctx.closePath();
+        if(k === 0.28) ctx.fill(); else ctx.stroke();
+      });
+    } else if(kind === "heart"){
+      ctx.beginPath();
+      ctx.moveTo(cx, cy + r*0.85);
+      ctx.bezierCurveTo(cx - r*1.5, cy - r*0.1, cx - r*0.75, cy - r*1.15, cx, cy - r*0.35);
+      ctx.bezierCurveTo(cx + r*0.75, cy - r*1.15, cx + r*1.5, cy - r*0.1, cx, cy + r*0.85);
+      ctx.fill();
+    } else if(kind === "percent"){
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.stroke();
+      ctx.font = "700 " + (r*1.25) + "px Arial, sans-serif";
+      ctx.textAlign = "center"; ctx.direction = "ltr";
+      ctx.fillText("%", cx, cy + r*0.45);
+    } else if(kind === "book"){
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - r*0.55);
+      ctx.quadraticCurveTo(cx - r*0.7, cy - r*0.95, cx - r*1.15, cy - r*0.7);
+      ctx.lineTo(cx - r*1.15, cy + r*0.75);
+      ctx.quadraticCurveTo(cx - r*0.7, cy + r*0.5, cx, cy + r*0.85);
+      ctx.quadraticCurveTo(cx + r*0.7, cy + r*0.5, cx + r*1.15, cy + r*0.75);
+      ctx.lineTo(cx + r*1.15, cy - r*0.7);
+      ctx.quadraticCurveTo(cx + r*0.7, cy - r*0.95, cx, cy - r*0.55);
+      ctx.closePath(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx, cy - r*0.55); ctx.lineTo(cx, cy + r*0.85); ctx.stroke();
+    } else if(kind === "cap"){
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - r*0.55); ctx.lineTo(cx + r*1.3, cy - r*0.05);
+      ctx.lineTo(cx, cy + r*0.45); ctx.lineTo(cx - r*1.3, cy - r*0.05);
+      ctx.closePath(); ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(cx - r*0.62, cy + r*0.22);
+      ctx.quadraticCurveTo(cx, cy + r*0.75, cx + r*0.62, cy + r*0.22);
+      ctx.lineTo(cx + r*0.62, cy + r*0.72);
+      ctx.quadraticCurveTo(cx, cy + r*1.1, cx - r*0.62, cy + r*0.72);
+      ctx.closePath(); ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(cx + r*1.3, cy - r*0.05); ctx.lineTo(cx + r*1.3, cy + r*0.7); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx + r*1.3, cy + r*0.82, r*0.14, 0, Math.PI*2); ctx.fill();
+    }
+    ctx.restore();
+  }
+  function wrapText(ctx, text, maxW){
+    var words = String(text || "").split(/\s+/).filter(Boolean), lines = [], line = "";
+    words.forEach(function(w){
+      var test = line ? line + " " + w : w;
+      if(ctx.measureText(test).width > maxW && line){ lines.push(line); line = w; }
+      else line = test;
+    });
+    if(line) lines.push(line);
+    return lines;
+  }
+  function drawPosterTo(ctx, W, H, st, txt){
+    var t = posterThemes[st.theme];
+    var font = posterFonts[st.font] || posterFonts.nastaliq;
+    var u = Math.min(W, H);
+    var base = (W > H*1.4) ? Math.min(H*1.28, W*0.62) : u;
+    var onAccent = t.light ? "#ffffff" : t.from;
+    var ink = st.photo ? "#ffffff" : t.ink;
+    var accent = t.accent;
+
+    /* background */
+    var grad = ctx.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, t.from); grad.addColorStop(1, t.to);
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+    if(st.photo){
+      var im = st.photo;
+      var sc = Math.max(W / im.naturalWidth, H / im.naturalHeight);
+      var dw = im.naturalWidth * sc, dh = im.naturalHeight * sc;
+      ctx.drawImage(im, (W - dw)/2, (H - dh)/2, dw, dh);
+      ctx.fillStyle = "rgba(0,0,0," + (st.overlay/100) + ")";
+      ctx.fillRect(0, 0, W, H);
+      var vg = ctx.createLinearGradient(0, H*0.45, 0, H);
+      vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.45)");
+      ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+    } else {
+      drawPosterPattern(ctx, t, W, H);
+    }
+
+    /* layout geometry */
+    var areaX = 0, areaW = W, topY = 0, botY = H;
+    var panelW = 0, bandH = 0, splitH = 0;
+    if(st.layout === "side"){
+      panelW = W * 0.30; areaW = W - panelW;
+      ctx.fillStyle = accent; ctx.globalAlpha = 0.94;
+      ctx.fillRect(W - panelW, 0, panelW, H);
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = "rgba(0,0,0,.16)";
+      ctx.fillRect(W - panelW, 0, Math.max(3, u*0.006), H);
+    } else if(st.layout === "bottom"){
+      bandH = H * 0.20; botY = H - bandH;
+      ctx.fillStyle = accent; ctx.fillRect(0, botY, W, bandH);
+    } else if(st.layout === "split"){
+      splitH = H * 0.44;
+      ctx.fillStyle = accent; ctx.globalAlpha = 0.96;
+      ctx.fillRect(0, 0, W, splitH);
+      ctx.globalAlpha = 1;
+    }
+    if(st.layout === "center" || st.layout === "ribbon" || st.layout === "quote"){
+      ctx.strokeStyle = accent; ctx.lineWidth = Math.max(3, u*0.004);
+      ctx.strokeRect(u*0.043, u*0.043, W - u*0.086, H - u*0.086);
+    } else if(st.layout === "minimal"){
+      ctx.strokeStyle = accent; ctx.globalAlpha = 0.55;
+      ctx.lineWidth = Math.max(2, u*0.0025);
+      ctx.strokeRect(u*0.055, u*0.055, W - u*0.11, H - u*0.11);
+      ctx.globalAlpha = 1;
+    } else if(st.layout === "arch" && st.photo){
+      ctx.strokeStyle = accent; ctx.lineWidth = Math.max(3, u*0.004);
+      [0, u*0.024].forEach(function(o){
+        ctx.beginPath();
+        ctx.moveTo(W*0.176 + o, H*0.935);
+        ctx.lineTo(W*0.176 + o, H*0.37);
+        ctx.quadraticCurveTo(W*0.176 + o, H*0.176, W/2, H*0.089 + o);
+        ctx.quadraticCurveTo(W*0.824 - o, H*0.176, W*0.824 - o, H*0.37);
+        ctx.lineTo(W*0.824 - o, H*0.935);
+        ctx.stroke();
+      });
+    }
+    if(st.layout === "ribbon"){
+      ctx.save();
+      ctx.translate(u*0.02, u*0.02);
+      ctx.rotate(-Math.PI/4);
+      ctx.fillStyle = accent;
+      ctx.fillRect(-u*0.42, u*0.13, u*0.84, u*0.105);
+      ctx.restore();
+    }
+
+    /* text metrics */
+    var titleSize = base * 0.098 * font.scale * (st.titleScale/100);
+    var subSize = base * 0.050 * font.scale * (st.subScale/100);
+    var footSize = base * 0.046 * font.scale;
+    var badgeSize = base * 0.040 * font.scale;
+    var maxTextW = areaW * (st.layout === "arch" ? 0.60 : 0.84);
+    var cx = areaX + areaW/2;
+    var align = (st.layout === "side" || st.layout === "split") ? "center" : st.align;
+    var tx = align === "center" ? cx : (align === "right" ? areaX + areaW*0.92 : areaX + areaW*0.08);
+    ctx.direction = "rtl";
+    ctx.textAlign = align;
+
+    ctx.font = "700 " + titleSize + "px " + font.family;
+    var titleLines = wrapText(ctx, txt.title || "خصوصی آفر!", maxTextW).slice(0, 3);
+    ctx.font = "500 " + subSize + "px " + font.family;
+    var subLines = wrapText(ctx, txt.sub || "", maxTextW * 0.96).slice(0, 4);
+
+    var showOrn = st.ornament && st.ornament !== "none" && st.layout !== "ribbon" && st.layout !== "split";
+    var ornR = base * 0.052;
+    var ornH = showOrn ? ornR*2.6 : 0;
+    var badgeH = txt.badge ? badgeSize*2.05 : 0;
+    var titleLH = titleSize * font.lh;
+    var subLH = subSize * font.lh;
+    var gap = base * 0.035;
+    var blockH = ornH + (badgeH ? badgeH + gap : 0) + titleLines.length*titleLH +
+                 gap + base*0.012 + gap*1.5 + subLines.length*subLH;
+
+    var footReserve = txt.foot && st.layout !== "bottom" ? footSize*3.1 : base*0.05;
+    var regionTop = topY + base*0.04;
+    var regionBot = (st.layout === "split" ? H : botY) - footReserve;
+    var startY;
+    if(st.layout === "split"){
+      startY = splitH + (H - splitH - footReserve - (subLines.length*subLH + gap)) / 2;
+    } else {
+      startY = regionTop + Math.max(0, (regionBot - regionTop - blockH) / 2);
+    }
+    var y = startY;
+
+    function drawBadge(bx, by, centerX){
+      if(!txt.badge) return;
+      ctx.font = "700 " + badgeSize + "px " + font.family;
+      var bw = Math.min(areaW*0.9, ctx.measureText(txt.badge).width + badgeSize*2.4);
+      ctx.fillStyle = accent;
+      rr(ctx, centerX - bw/2, by, bw, badgeH, badgeH/2);
+      ctx.fill();
+      ctx.fillStyle = onAccent;
+      ctx.textAlign = "center";
+      ctx.fillText(txt.badge, centerX, by + badgeH*0.72);
+      ctx.textAlign = align;
+    }
+    function titleFill(ty){
+      if(st.titleColor) return st.titleColor;
+      if(st.effect === "gold"){
+        var g = ctx.createLinearGradient(0, ty - titleSize, 0, ty + titleSize*0.3);
+        g.addColorStop(0, "#fff3b0"); g.addColorStop(0.5, "#f5c542"); g.addColorStop(1, "#b8860b");
+        return g;
+      }
+      return (st.layout === "split") ? onAccent : accent;
+    }
+    function drawTitleLines(lines, firstBaseline, centerMode){
+      ctx.font = "700 " + titleSize + "px " + font.family;
+      lines.forEach(function(ln, i){
+        var ly = firstBaseline + i*titleLH;
+        var lx = centerMode ? cx : tx;
+        ctx.save();
+        if(st.effect === "shadow"){
+          ctx.shadowColor = "rgba(0,0,0,.45)";
+          ctx.shadowBlur = titleSize*0.09;
+          ctx.shadowOffsetY = titleSize*0.045;
+        }
+        if(st.effect === "threed"){
+          ctx.fillStyle = "rgba(0,0,0,.38)";
+          for(var k = 6; k >= 1; k--){
+            ctx.fillText(ln, lx + k*titleSize*0.012, ly + k*titleSize*0.012);
+          }
+        }
+        if(st.effect === "stroke"){
+          ctx.lineWidth = Math.max(2, titleSize*0.055);
+          ctx.strokeStyle = t.light && !st.photo ? "rgba(62,39,35,.55)" : "rgba(0,0,0,.5)";
+          ctx.lineJoin = "round";
+          ctx.strokeText(ln, lx, ly);
+        }
+        ctx.fillStyle = titleFill(ly);
+        ctx.fillText(ln, lx, ly);
+        ctx.restore();
+      });
+    }
+    function drawSubLines(lines, firstBaseline){
+      ctx.font = "500 " + subSize + "px " + font.family;
+      ctx.fillStyle = ink;
+      ctx.save();
+      if(st.photo || !t.light){
+        ctx.shadowColor = "rgba(0,0,0,.35)";
+        ctx.shadowBlur = subSize*0.07;
+        ctx.shadowOffsetY = subSize*0.03;
+      }
+      lines.forEach(function(ln, i){
+        ctx.fillText(ln, tx, firstBaseline + i*subLH);
+      });
+      ctx.restore();
+    }
+
+    if(st.layout === "split"){
+      /* badge + title inside top block, sub below */
+      var sy = splitH*0.10;
+      if(txt.badge){ drawBadge(cx, sy, cx); sy += badgeH + gap*0.6; }
+      var tBlockH = titleLines.length*titleLH;
+      var tStart = sy + Math.max(0, (splitH - sy - tBlockH) / 2);
+      ctx.textAlign = "center";
+      drawTitleLines(titleLines, tStart + titleSize*1.02, true);
+      ctx.textAlign = align;
+      if(showOrn || (st.ornament && st.ornament !== "none")){
+        drawOrnament(ctx, st.ornament, cx, startY - gap*0.4, ornR*0.9, accent);
+        startY += ornR*1.6;
+      }
+      ctx.fillStyle = accent;
+      ctx.fillRect(cx - base*0.09, startY, base*0.18, Math.max(4, base*0.007));
+      drawSubLines(subLines, startY + gap*1.6 + subSize*1.02);
+    } else if(st.layout === "side"){
+      var pcx = W - panelW/2;
+      if(txt.badge){
+        ctx.font = "700 " + badgeSize + "px " + font.family;
+        var pbw = Math.min(panelW*0.88, ctx.measureText(txt.badge).width + badgeSize*2.0);
+        ctx.fillStyle = onAccent;
+        rr(ctx, pcx - pbw/2, H*0.07, pbw, badgeH, badgeH/2);
+        ctx.fill();
+        ctx.fillStyle = accent;
+        ctx.textAlign = "center";
+        ctx.fillText(txt.badge, pcx, H*0.07 + badgeH*0.72);
+        ctx.textAlign = align;
+      }
+      if(showOrn) drawOrnament(ctx, st.ornament, pcx, H*0.46, Math.min(panelW*0.30, base*0.11), onAccent);
+      drawTitleLines(titleLines, y + titleSize*1.02, false);
+      y += titleLines.length*titleLH + gap;
+      ctx.fillStyle = accent;
+      ctx.fillRect(cx - base*0.09, y, base*0.18, Math.max(4, base*0.007));
+      y += gap*1.5;
+      drawSubLines(subLines, y + subSize*1.02);
+    } else {
+      if(st.layout === "quote"){
+        ctx.save();
+        ctx.font = "700 " + (base*0.30) + "px Georgia, serif";
+        ctx.fillStyle = accent; ctx.globalAlpha = 0.9;
+        ctx.textAlign = "center"; ctx.direction = "ltr";
+        ctx.fillText("\u201D", cx, y + base*0.16);
+        ctx.restore();
+        ctx.direction = "rtl"; ctx.textAlign = align;
+        y += base*0.10;
+      }
+      if(showOrn){
+        drawOrnament(ctx, st.ornament, align === "center" ? cx : tx, y + ornR*1.25, ornR, accent);
+        y += ornH;
+      }
+      if(txt.badge && st.layout !== "ribbon"){
+        drawBadge(cx, y, align === "center" ? cx : tx);
+        y += badgeH + gap;
+      }
+      if(st.layout === "ribbon" && txt.badge){
+        ctx.save();
+        ctx.translate(u*0.02, u*0.02);
+        ctx.rotate(-Math.PI/4);
+        ctx.font = "700 " + (badgeSize*0.92) + "px " + font.family;
+        ctx.fillStyle = onAccent;
+        ctx.textAlign = "center";
+        ctx.fillText(txt.badge, 0, u*0.13 + u*0.105*0.72);
+        ctx.restore();
+        ctx.textAlign = align;
+      }
+      drawTitleLines(titleLines, y + titleSize*1.02, false);
+      y += titleLines.length*titleLH + gap;
+      ctx.fillStyle = accent;
+      var divW = base*0.18;
+      var divX = align === "center" ? cx - divW/2 : (align === "right" ? tx - divW : tx);
+      ctx.fillRect(divX, y, divW, Math.max(4, base*0.007));
+      y += gap*1.5;
+      drawSubLines(subLines, y + subSize*1.02);
+    }
+
+    /* footer */
+    if(txt.foot){
+      ctx.font = "600 " + footSize + "px " + font.family;
+      if(st.layout === "bottom"){
+        ctx.fillStyle = onAccent;
+        ctx.textAlign = "center";
+        ctx.fillText(txt.foot, W/2, botY + bandH/2 + footSize*0.42);
+      } else if(st.layout === "minimal"){
+        ctx.fillStyle = accent;
+        ctx.textAlign = "center";
+        ctx.fillText(txt.foot, cx, H - base*0.085);
+      } else {
+        var fw = Math.min(areaW*0.92, ctx.measureText(txt.foot).width + footSize*2.6);
+        var fh = footSize*2.15;
+        var fx = cx - fw/2, fy = H - fh - base*0.055;
+        ctx.fillStyle = st.photo ? "rgba(0,0,0,.45)" : t.pill;
+        rr(ctx, fx, fy, fw, fh, fh/2);
+        ctx.fill();
+        ctx.strokeStyle = accent; ctx.globalAlpha = 0.6;
+        ctx.lineWidth = Math.max(2, u*0.0025);
+        rr(ctx, fx, fy, fw, fh, fh/2);
+        ctx.stroke(); ctx.globalAlpha = 1;
+        ctx.fillStyle = ink;
+        ctx.textAlign = "center";
+        ctx.fillText(txt.foot, cx, fy + fh*0.72);
+      }
+    }
+    ctx.textAlign = "center";
+  }
+  function currentPosterText(){
+    return {
+      badge: $("posterBadge").value.trim(),
+      title: $("posterTitle").value.trim(),
+      sub: $("posterSub").value.trim(),
+      foot: $("posterFoot").value.trim()
+    };
+  }
+  function drawPoster(){
+    var cv = $("posterCanvas");
+    var dims = posterSizes[posterState.size];
+    if(cv.width !== dims[0] || cv.height !== dims[1]){
+      cv.width = dims[0]; cv.height = dims[1];
+    }
+    drawPosterTo(cv.getContext("2d"), dims[0], dims[1], posterState, currentPosterText());
+    $("posterSizeInfo").textContent = posterSizeNames[posterState.size] + " — " + dims[0] + "×" + dims[1];
+  }
+  function syncPosterControls(){
+    $("posterSize").value = posterState.size;
+    $("posterLayout").value = posterState.layout;
+    $("posterFont").value = posterState.font;
+    $("posterOrnament").value = posterState.ornament;
+    $("posterAlign").value = posterState.align;
+    $("posterEffect").value = posterState.effect;
+    $("posterTitleSize").value = posterState.titleScale;
+    $("posterTitleSizeVal").textContent = posterState.titleScale + "%";
+    $("posterSubSize").value = posterState.subScale;
+    $("posterSubSizeVal").textContent = posterState.subScale + "%";
+    $("posterOverlay").value = posterState.overlay;
+    $("posterOverlayVal").textContent = posterState.overlay + "%";
+    $("posterThemeName").textContent = posterThemes[posterState.theme].name;
+    $("posterTitleColor").value = posterState.titleColor || posterThemes[posterState.theme].accent;
+    $("posterSwatches").querySelectorAll(".swatch").forEach(function(s, i){
+      s.classList.toggle("sel", i === posterState.theme);
+    });
+  }
+  /* background swatches */
+  posterThemes.forEach(function(t, i){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "swatch" + (i === 0 ? " sel" : "");
+    b.title = t.name;
+    b.setAttribute("aria-label", "پس منظر: " + t.name);
+    b.style.background = "linear-gradient(135deg," + t.from + "," + t.to + ")";
+    b.addEventListener("click", function(){
+      posterState.theme = i;
+      syncPosterControls();
+      drawPoster();
+    });
+    $("posterSwatches").appendChild(b);
+  });
+  /* template gallery */
+  var tplThumbRedraw = [];
+  function buildTemplateGallery(){
+    var grid = $("tplGrid");
+    posterTemplates.forEach(function(tpl, i){
+      var card = document.createElement("button");
+      card.type = "button";
+      card.className = "tpl-card" + (i === 0 ? " sel" : "");
+      card.dataset.cat = tpl.cat;
+      card.dataset.search = (tpl.name + " " + tpl.title + " " + tpl.badge).toLowerCase();
+      var dims = posterSizes[tpl.size];
+      var tw = 360, th = Math.round(360 * dims[1] / dims[0]);
+      if(th > 480){ th = 480; tw = Math.round(480 * dims[0] / dims[1]); }
+      card.innerHTML = "<span class='tpl-thumb'><canvas width='" + tw + "' height='" + th + "'></canvas></span>" +
+        "<b>" + tpl.name + "</b><span>" + posterSizeNames[tpl.size] + "</span>";
+      var cv = card.querySelector("canvas");
+      function paint(){
+        var st = {
+          theme:tpl.theme, layout:tpl.layout, size:tpl.size, font:tpl.font,
+          ornament:tpl.ornament, align:"center", effect:tpl.effect,
+          titleScale:100, subScale:100, titleColor:null, photo:null, overlay:45
+        };
+        drawPosterTo(cv.getContext("2d"), tw, th, st, tpl);
+      }
+      paint();
+      tplThumbRedraw.push(paint);
+      card.addEventListener("click", function(){ applyTemplate(i, card); });
+      grid.appendChild(card);
+    });
+  }
+  function applyTemplate(i, card){
+    var tpl = posterTemplates[i];
+    $("posterBadge").value = tpl.badge;
+    $("posterTitle").value = tpl.title;
+    $("posterSub").value = tpl.sub;
+    $("posterFoot").value = tpl.foot;
+    posterState.theme = tpl.theme;
+    posterState.layout = tpl.layout;
+    posterState.size = tpl.size;
+    posterState.font = tpl.font;
+    posterState.ornament = tpl.ornament;
+    posterState.effect = tpl.effect;
+    posterState.align = "center";
+    posterState.titleScale = 100;
+    posterState.subScale = 100;
+    posterState.titleColor = null;
+    posterState.photo = null;
+    $("posterPhoto").value = "";
+    $("posterPhotoName").textContent = "ابھی کوئی تصویر نہیں لگی";
+    $("posterPhotoRemove").disabled = true;
+    $("tplGrid").querySelectorAll(".tpl-card").forEach(function(c){ c.classList.remove("sel"); });
+    if(card) card.classList.add("sel");
+    syncPosterControls();
+    drawPoster();
+    toast(tpl.name + " ٹیمپلیٹ لگ گیا، اب الفاظ اپنے حساب سے بدل لیں");
+    if(window.innerWidth < 760){
+      $("posterPreviewWrap").scrollIntoView({behavior:"smooth", block:"start"});
+    }
+  }
+  buildTemplateGallery();
+  /* template filter + search */
+  var tplCat = "all";
+  function filterTemplates(){
+    var q = $("tplSearch").value.trim().toLowerCase();
+    var visible = 0;
+    $("tplGrid").querySelectorAll(".tpl-card").forEach(function(card){
+      var ok = (tplCat === "all" || card.dataset.cat === tplCat) &&
+               (!q || card.dataset.search.indexOf(q) !== -1);
+      card.style.display = ok ? "" : "none";
+      if(ok) visible++;
+    });
+    $("tplNone").classList.toggle("show", visible === 0);
+  }
+  $("tplChips").addEventListener("click", function(e){
+    var b = e.target.closest(".chip"); if(!b) return;
+    $("tplChips").querySelectorAll(".chip").forEach(function(c){ c.classList.remove("sel"); });
+    b.classList.add("sel");
+    tplCat = b.dataset.tplcat;
+    filterTemplates();
+  });
+  $("tplSearch").addEventListener("input", filterTemplates);
+  /* text + control listeners */
+  ["posterBadge","posterTitle","posterSub","posterFoot"].forEach(function(id){
+    $(id).addEventListener("input", drawPoster);
+  });
+  [["posterSize","size"],["posterLayout","layout"],["posterFont","font"],
+   ["posterOrnament","ornament"],["posterAlign","align"],["posterEffect","effect"]
+  ].forEach(function(pair){
+    $(pair[0]).addEventListener("change", function(){
+      posterState[pair[1]] = this.value;
+      drawPoster();
+    });
+  });
+  $("posterTitleSize").addEventListener("input", function(){
+    posterState.titleScale = parseInt(this.value, 10);
+    $("posterTitleSizeVal").textContent = this.value + "%";
+    drawPoster();
+  });
+  $("posterSubSize").addEventListener("input", function(){
+    posterState.subScale = parseInt(this.value, 10);
+    $("posterSubSizeVal").textContent = this.value + "%";
+    drawPoster();
+  });
+  $("posterTitleColor").addEventListener("input", function(){
+    posterState.titleColor = this.value;
+    drawPoster();
+  });
+  $("posterColorReset").addEventListener("click", function(){
+    posterState.titleColor = null;
+    syncPosterControls();
+    drawPoster();
+  });
+  $("posterOverlay").addEventListener("input", function(){
+    posterState.overlay = parseInt(this.value, 10);
+    $("posterOverlayVal").textContent = this.value + "%";
+    drawPoster();
+  });
+  $("posterPhoto").addEventListener("change", function(){
+    var f = this.files[0]; if(!f) return;
+    var im = new Image();
+    im.onload = function(){
+      posterState.photo = im;
+      $("posterPhotoName").textContent = f.name;
+      $("posterPhotoRemove").disabled = false;
+      drawPoster();
+      toast("تصویر پس منظر میں لگ گئی");
+    };
+    im.onerror = function(){ toast("یہ فائل تصویر کے طور پر نہیں کھل سکی"); };
+    im.src = URL.createObjectURL(f);
+  });
+  $("posterPhotoRemove").addEventListener("click", function(){
+    posterState.photo = null;
+    $("posterPhoto").value = "";
+    $("posterPhotoName").textContent = "ابھی کوئی تصویر نہیں لگی";
+    this.disabled = true;
+    drawPoster();
+  });
+  $("posterShuffle").addEventListener("click", function(){
+    function pick(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+    posterState.theme = Math.floor(Math.random() * posterThemes.length);
+    posterState.layout = pick(["center","arch","side","split","bottom","ribbon","quote","minimal"]);
+    posterState.font = pick(Object.keys(posterFonts));
+    posterState.ornament = pick(["none","crescent","mosque","lantern","star","flower","diamond","heart","percent","book","cap"]);
+    posterState.effect = pick(["none","shadow","stroke","gold","threed"]);
+    posterState.titleColor = null;
+    syncPosterControls();
+    drawPoster();
+    toast("نیا انداز لگ گیا");
+  });
+  $("posterDl").addEventListener("click", function(){
+    drawPoster();
+    $("posterCanvas").toBlob(function(b){ download(b, "urdu-poster.png"); toast("پوسٹر ڈاؤن لوڈ ہو گیا"); }, "image/png");
+  });
+  $("posterDlJpg").addEventListener("click", function(){
+    drawPoster();
+    $("posterCanvas").toBlob(function(b){ download(b, "urdu-poster.jpg"); toast("پوسٹر ڈاؤن لوڈ ہو گیا"); }, "image/jpeg", 0.92);
+  });
+  syncPosterControls();
+  drawPoster();
+  if(document.fonts && document.fonts.ready){
+    document.fonts.ready.then(function(){
+      drawPoster();
+      tplThumbRedraw.forEach(function(fn){ fn(); });
+    });
+  }
+
+  /* ---------- installment ---------- */
+  function calcInstallment(){
+    var price = parseFloat($("insPrice").value) || 0;
+    var advance = Math.min(price, parseFloat($("insAdvance").value) || 0);
+    var months = Math.max(1, Math.min(60, parseInt($("insMonths").value,10) || 1));
+    var pct = parseFloat($("insPct").value) || 0;
+    var rest = price - advance;
+    var extra = rest * pct / 100;
+    var payable = rest + extra;
+    var monthly = payable / months;
+    $("insResult").innerHTML =
+      "<p class='muted small'>ماہانہ قسط</p>" +
+      "<div class='big'><span class='ltr'>" + fmt(monthly) + "</span> روپے</div>" +
+      "<div class='rows' style='margin-top:8px'>" +
+      "<div class='r'><span>کل قیمت</span><b><span class='ltr'>" + fmt(price) + "</span> روپے</b></div>" +
+      "<div class='r'><span>پیشگی ادائیگی</span><b><span class='ltr'>" + fmt(advance) + "</span> روپے</b></div>" +
+      (pct > 0 ? "<div class='r'><span>اضافی رقم (<span class='ltr'>" + pct + "%</span>)</span><b><span class='ltr'>" + fmt(extra) + "</span> روپے</b></div>" : "") +
+      "<div class='r'><span>قسطوں میں کل ادائیگی</span><b><span class='ltr'>" + fmt(payable) + "</span> روپے</b></div>" +
+      "<div class='r'><span>مجموعی ادائیگی</span><b><span class='ltr'>" + fmt(advance + payable) + "</span> روپے</b></div></div>";
+    var rows = "", paid = 0;
+    for(var i = 1; i <= months; i++){
+      paid += monthly;
+      rows += "<tr><td class='ltr'>" + i + "</td><td><span class='ltr'>" + fmt(monthly) + "</span> روپے</td>" +
+              "<td>باقی: <span class='ltr'>" + fmt(Math.max(0, payable - paid)) + "</span> روپے</td></tr>";
+    }
+    $("insSchedule").innerHTML = "<table><thead><tr><th>قسط نمبر</th><th>رقم</th><th>بقیہ</th></tr></thead><tbody>" + rows + "</tbody></table>";
+  }
+  ["insPrice","insAdvance","insMonths","insPct"].forEach(function(id){
+    $(id).addEventListener("input", calcInstallment);
+  });
+  calcInstallment();
+
+  /* ---------- amount in Urdu words ---------- */
+  var ONES = ["","ایک","دو","تین","چار","پانچ","چھ","سات","آٹھ","نو","دس","گیارہ","بارہ","تیرہ","چودہ","پندرہ","سولہ","سترہ","اٹھارہ","انیس"];
+  var TENS = ["","","بیس","تیس","چالیس","پچاس","ساٹھ","ستر","اسی","نوے"];
+  function twoDigits(n){
+    if(n < 20) return ONES[n];
+    var t = Math.floor(n/10), o = n % 10;
+    return TENS[t] + (o ? " " + ONES[o] : "");
+  }
+  function urduWords(n){
+    n = Math.floor(Math.abs(n));
+    if(n === 0) return "صفر";
+    var parts = [];
+    var arab = Math.floor(n / 1000000000); n %= 1000000000;
+    var crore = Math.floor(n / 10000000); n %= 10000000;
+    var lakh = Math.floor(n / 100000); n %= 100000;
+    var hazar = Math.floor(n / 1000); n %= 1000;
+    var so = Math.floor(n / 100); n %= 100;
+    if(arab) parts.push(twoDigits(arab) + " ارب");
+    if(crore) parts.push(twoDigits(crore) + " کروڑ");
+    if(lakh) parts.push(twoDigits(lakh) + " لاکھ");
+    if(hazar) parts.push(twoDigits(hazar) + " ہزار");
+    if(so) parts.push(ONES[so] + " سو");
+    if(n) parts.push(twoDigits(n));
+    return parts.join(" ");
+  }
+  function showWords(){
+    var v = parseFloat($("wordsNum").value);
+    if(isNaN(v) || v < 0){ $("wordsOut").textContent = "درست رقم لکھیں"; return; }
+    $("wordsOut").textContent = urduWords(v) + " روپے";
+  }
+  $("wordsNum").addEventListener("input", showWords);
+  showWords();
+  $("wordsCopy").addEventListener("click", function(){ copyText($("wordsOut").textContent, "الفاظ کاپی ہو گئے"); });
+
+  /* ---------- counter ---------- */
+  $("counterText").addEventListener("input", function(){
+    var t = this.value;
+    var words = t.trim() ? t.trim().split(/\s+/).length : 0;
+    var sent = (t.match(/[۔.!؟?]+/g) || []).length;
+    var lines = t ? t.split(/\n/).length : 0;
+    var secs = Math.round(words / 150 * 60);
+    $("cWords").textContent = words;
+    $("cChars").textContent = t.length;
+    $("cCharsNo").textContent = t.replace(/\s/g, "").length;
+    $("cSent").textContent = sent;
+    $("cLines").textContent = lines;
+    $("cTime").textContent = secs < 60 ? secs + " سیکنڈ" : Math.floor(secs/60) + " منٹ " + (secs%60) + " سیکنڈ";
+  });
+
+  /* ---------- password ---------- */
+  function genPassword(){
+    var len = parseInt($("passLen").value, 10);
+    var pool = "abcdefghijkmnpqrstuvwxyz";
+    if($("passUpper").checked) pool += "ABCDEFGHJKLMNPQRSTUVWXYZ";
+    if($("passDigits").checked) pool += "23456789";
+    if($("passSymbols").checked) pool += "!@#$%&*?";
+    var arr = new Uint32Array(len);
+    crypto.getRandomValues(arr);
+    var out = "";
+    for(var i = 0; i < len; i++) out += pool[arr[i] % pool.length];
+    $("passOut").textContent = out;
+    var kinds = 1 + ($("passUpper").checked?1:0) + ($("passDigits").checked?1:0) + ($("passSymbols").checked?1:0);
+    var label = (len >= 14 && kinds >= 3) ? "بہت مضبوط پاس ورڈ ہے۔"
+      : (len >= 11 && kinds >= 2) ? "مضبوط پاس ورڈ ہے۔"
+      : "لمبائی یا اقسام بڑھائیں تو مزید محفوظ ہو گا۔";
+    $("passStrength").textContent = label;
+  }
+  $("passLen").addEventListener("input", function(){
+    $("passLenVal").textContent = this.value; genPassword();
+  });
+  ["passUpper","passDigits","passSymbols"].forEach(function(id){
+    $(id).addEventListener("change", genPassword);
+  });
+  $("passGo").addEventListener("click", genPassword);
+  $("passCopy").addEventListener("click", function(){ copyText($("passOut").textContent, "پاس ورڈ کاپی ہو گیا"); });
+  genPassword();
+
+  /* ---------- tool search & categories ---------- */
+  var TOOL_CATS = {
+    img:"image", pdf:"image", poster:"image business", passport:"image",
+    qr:"business daily", installment:"calc business", words:"calc daily",
+    counter:"daily", password:"daily", receipt:"business", whatsapp:"business daily",
+    age:"calc daily", zakat:"calc daily", percent:"calc business",
+    unit:"calc daily", datecalc:"calc daily"
+  };
+  var toolCatSel = "all";
+  function filterTools(){
+    var q = $("toolSearch").value.trim();
+    var visible = 0;
+    cards.forEach(function(card){
+      var cats = (TOOL_CATS[card.dataset.tool] || "").split(" ");
+      var okCat = toolCatSel === "all" || cats.indexOf(toolCatSel) !== -1;
+      var okText = !q || card.textContent.indexOf(q) !== -1;
+      var show = okCat && okText;
+      card.classList.toggle("hide", !show);
+      if(show) visible++;
+    });
+    $("noTools").classList.toggle("show", visible === 0);
+  }
+  $("toolSearch").addEventListener("input", filterTools);
+  $("toolChips").addEventListener("click", function(e){
+    var b = e.target.closest(".chip"); if(!b) return;
+    document.querySelectorAll("#toolChips .chip").forEach(function(ch){ ch.classList.remove("sel"); });
+    b.classList.add("sel");
+    toolCatSel = b.dataset.tcat;
+    filterTools();
+  });
+
+  /* ---------- passport photo ---------- */
+  var ppImg = null;
+  function drawPassport(){
+    var cv = $("ppCanvas"), ctx = cv.getContext("2d");
+    ctx.fillStyle = "#eef3f1"; ctx.fillRect(0,0,413,531);
+    if(!ppImg){
+      ctx.fillStyle = "#7d938c"; ctx.textAlign = "center"; ctx.direction = "rtl";
+      ctx.font = "500 30px 'Noto Nastaliq Urdu', serif";
+      ctx.fillText("تصویر منتخب کریں", 206, 250);
+      ctx.font = "500 24px 'Noto Nastaliq Urdu', serif";
+      ctx.fillText("نمونہ یہاں نظر آئے گا", 206, 305);
+      return;
+    }
+    var zoom = parseInt($("ppZoom").value,10)/100;
+    var base = Math.max(413/ppImg.naturalWidth, 531/ppImg.naturalHeight) * zoom;
+    var w = ppImg.naturalWidth*base, h = ppImg.naturalHeight*base;
+    var maxOffX = Math.max(0,(w-413)/2), maxOffY = Math.max(0,(h-531)/2);
+    var x = (413-w)/2 + (parseInt($("ppX").value,10)/100)*maxOffX;
+    var y = (531-h)/2 + (parseInt($("ppY").value,10)/100)*maxOffY;
+    ctx.drawImage(ppImg, x, y, w, h);
+  }
+  window.__drawPassport = drawPassport;
+  $("ppFile").addEventListener("change", function(){
+    var f = this.files[0]; if(!f) return;
+    $("ppFileName").textContent = f.name;
+    var im = new Image();
+    im.onload = function(){
+      ppImg = im;
+      $("ppDl").disabled = false; $("ppSheet").disabled = false;
+      drawPassport(); toast("تصویر لگ گئی، جگہ درست کر لیں");
+    };
+    im.onerror = function(){ toast("یہ فائل تصویر کے طور پر نہیں کھل سکی"); };
+    im.src = URL.createObjectURL(f);
+  });
+  ["ppZoom","ppX","ppY"].forEach(function(id){ $(id).addEventListener("input", drawPassport); });
+  $("ppDl").addEventListener("click", function(){
+    drawPassport();
+    $("ppCanvas").toBlob(function(b){ download(b, "passport-photo.jpg"); toast("تصویر ڈاؤن لوڈ ہو گئی"); }, "image/jpeg", 0.92);
+  });
+  $("ppSheet").addEventListener("click", function(){
+    drawPassport();
+    var sheet = document.createElement("canvas");
+    sheet.width = 1200; sheet.height = 1800;
+    var sctx = sheet.getContext("2d");
+    sctx.fillStyle = "#ffffff"; sctx.fillRect(0,0,1200,1800);
+    var pw = 360, ph = 463, gapX = 30, gapY = 30;
+    var startX = (1200 - (pw*3 + gapX*2))/2, startY = (1800 - (ph*2 + gapY))/2;
+    for(var r=0;r<2;r++) for(var c=0;c<3;c++){
+      var x = startX + c*(pw+gapX), y = startY + r*(ph+gapY);
+      sctx.drawImage($("ppCanvas"), x, y, pw, ph);
+      sctx.strokeStyle = "#cccccc"; sctx.lineWidth = 2; sctx.strokeRect(x, y, pw, ph);
+    }
+    sheet.toBlob(function(b){ download(b, "passport-sheet-6.jpg"); toast("چھ کاپیوں کی شیٹ تیار ہے"); }, "image/jpeg", 0.92);
+  });
+  drawPassport();
+
+  /* ---------- receipt ---------- */
+  function recRow(name, qty, price){
+    var row = document.createElement("div");
+    row.className = "item-row";
+    row.innerHTML =
+      "<input type='text' class='rec-name' placeholder='چیز کا نام' maxlength='40'>" +
+      "<input type='number' class='num rec-qty' placeholder='تعداد' min='0' step='any'>" +
+      "<input type='number' class='num rec-price' placeholder='قیمت' min='0' step='any'>" +
+      "<button type='button' class='icon-btn rec-del' aria-label='یہ چیز ہٹائیں'>×</button>";
+    row.querySelector(".rec-name").value = name || "";
+    row.querySelector(".rec-qty").value = qty == null ? 1 : qty;
+    row.querySelector(".rec-price").value = price == null ? "" : price;
+    row.querySelectorAll("input").forEach(function(inp){ inp.addEventListener("input", drawReceipt); });
+    row.querySelector(".rec-del").addEventListener("click", function(){
+      if(document.querySelectorAll("#recItems .item-row").length > 1) row.remove();
+      else { row.querySelector(".rec-name").value=""; row.querySelector(".rec-price").value=""; }
+      drawReceipt();
+    });
+    $("recItems").appendChild(row);
+  }
+  function recData(){
+    var items = [], total = 0;
+    document.querySelectorAll("#recItems .item-row").forEach(function(row){
+      var name = row.querySelector(".rec-name").value.trim();
+      var qty = parseFloat(row.querySelector(".rec-qty").value) || 0;
+      var price = parseFloat(row.querySelector(".rec-price").value) || 0;
+      if(name || price){
+        items.push({name:name || "چیز", qty:qty, price:price, sum:qty*price});
+        total += qty*price;
+      }
+    });
+    return {items:items, total:total};
+  }
+  function drawReceipt(){
+    var d = recData();
+    var paid = parseFloat($("recPaid").value) || 0;
+    var due = d.total - paid;
+    $("recResult").innerHTML =
+      "<div class='rows'>" +
+      "<div class='r'><span>کل رقم</span><b><span class='ltr'>" + fmt(d.total) + "</span> روپے</b></div>" +
+      "<div class='r'><span>وصول شدہ</span><b><span class='ltr'>" + fmt(paid) + "</span> روپے</b></div>" +
+      "<div class='r'><span>" + (due > 0 ? "باقی" : "بقایا واپسی") + "</span><b><span class='ltr'>" + fmt(Math.abs(due)) + "</span> روپے</b></div></div>";
+
+    var cv = $("recCanvas"), ctx = cv.getContext("2d");
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0,0,900,1200);
+    ctx.fillStyle = "#0b6e5d"; ctx.fillRect(0,0,900,190);
+    ctx.textAlign = "center"; ctx.direction = "rtl";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "700 58px 'Noto Nastaliq Urdu', serif";
+    ctx.fillText($("recShop").value.trim() || "میری دکان", 450, 100);
+    ctx.font = "500 34px 'Noto Nastaliq Urdu', serif";
+    var phone = $("recPhone").value.trim();
+    ctx.fillText(phone ? ("رابطہ: " + phone) : "رسید", 450, 162);
+
+    ctx.fillStyle = "#12211e"; ctx.textAlign = "right";
+    ctx.font = "500 36px 'Noto Nastaliq Urdu', serif";
+    var today = new Date();
+    var dateStr = String(today.getDate()).padStart(2,"0") + "-" +
+      String(today.getMonth()+1).padStart(2,"0") + "-" + today.getFullYear();
+    ctx.fillText("تاریخ: " + dateStr, 830, 262);
+    var cust = $("recCustomer").value.trim();
+    if(cust) ctx.fillText("گاہک: " + cust, 830, 326);
+
+    var y = cust ? 410 : 350;
+    ctx.strokeStyle = "#d5e2de"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(70,y-52); ctx.lineTo(830,y-52); ctx.stroke();
+    ctx.font = "700 34px 'Noto Nastaliq Urdu', serif"; ctx.fillStyle = "#0b6e5d";
+    ctx.textAlign = "right"; ctx.fillText("چیز", 830, y);
+    ctx.textAlign = "center"; ctx.fillText("تعداد", 470, y);
+    ctx.fillText("قیمت", 320, y);
+    ctx.textAlign = "left"; ctx.fillText("رقم", 70, y);
+    y += 26;
+    ctx.beginPath(); ctx.moveTo(70,y); ctx.lineTo(830,y); ctx.stroke();
+    y += 64;
+    ctx.font = "500 36px 'Noto Nastaliq Urdu', serif"; ctx.fillStyle = "#12211e";
+    if(!d.items.length){
+      ctx.textAlign = "center"; ctx.fillStyle = "#7d938c";
+      ctx.fillText("چیزیں لکھیں، رسید یہاں بنے گی", 450, y+40);
+    }
+    d.items.slice(0,8).forEach(function(it){
+      ctx.textAlign = "right"; ctx.fillText(it.name, 830, y);
+      ctx.textAlign = "center";
+      ctx.fillText(String(it.qty), 470, y);
+      ctx.fillText(fmt(it.price), 320, y);
+      ctx.textAlign = "left"; ctx.fillText(fmt(it.sum), 70, y);
+      y += 72;
+    });
+    y += 6;
+    ctx.strokeStyle = "#0b6e5d"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(70,y); ctx.lineTo(830,y); ctx.stroke();
+    y += 78;
+    ctx.font = "700 44px 'Noto Nastaliq Urdu', serif"; ctx.fillStyle = "#12211e";
+    ctx.textAlign = "right"; ctx.fillText("کل رقم", 830, y);
+    ctx.textAlign = "left"; ctx.fillText(fmt(d.total) + " روپے", 70, y);
+    if(paid > 0){
+      y += 70; ctx.font = "500 38px 'Noto Nastaliq Urdu', serif";
+      ctx.textAlign = "right"; ctx.fillText("وصول شدہ", 830, y);
+      ctx.textAlign = "left"; ctx.fillText(fmt(paid) + " روپے", 70, y);
+      y += 70;
+      ctx.textAlign = "right"; ctx.fillText(due > 0 ? "باقی" : "بقایا واپسی", 830, y);
+      ctx.textAlign = "left"; ctx.fillText(fmt(Math.abs(due)) + " روپے", 70, y);
+    }
+    ctx.textAlign = "center"; ctx.fillStyle = "#4c625d";
+    ctx.font = "500 36px 'Noto Nastaliq Urdu', serif";
+    ctx.fillText("شکریہ! دوبارہ تشریف لائیں", 450, 1120);
+  }
+  window.__drawReceipt = drawReceipt;
+  recRow("موبائل فون", 1, 25000);
+  recRow("کور + گلاس", 1, 800);
+  ["recShop","recCustomer","recPhone","recPaid"].forEach(function(id){
+    $(id).addEventListener("input", drawReceipt);
+  });
+  $("recAdd").addEventListener("click", function(){
+    if(document.querySelectorAll("#recItems .item-row").length >= 8){ toast("رسید میں آٹھ چیزیں کافی ہیں"); return; }
+    recRow("", 1, ""); drawReceipt();
+  });
+  $("recDl").addEventListener("click", function(){
+    drawReceipt();
+    $("recCanvas").toBlob(function(b){ download(b, "raseed.png"); toast("رسید ڈاؤن لوڈ ہو گئی"); }, "image/png");
+  });
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(drawReceipt);
+  drawReceipt();
+
+  /* ---------- whatsapp link ---------- */
+  var waLink = "";
+  function buildWa(){
+    var digits = $("waPhone").value.replace(/\D/g, "");
+    if(digits.indexOf("00") === 0) digits = digits.slice(2);
+    if(digits.charAt(0) === "0") digits = "92" + digits.slice(1);
+    var box = $("waQrBox");
+    if(digits.length < 10){
+      waLink = "";
+      $("waOut").textContent = "درست نمبر لکھیں، لنک یہاں بن جائے گا۔";
+      $("waOpen").style.display = "none";
+      $("waQrDl").disabled = true;
+      box.innerHTML = "<p class='muted'>لنک کا QR کوڈ یہاں بنے گا۔</p>";
+      return;
+    }
+    var msg = $("waMsg").value.trim();
+    waLink = "https://wa.me/" + digits + (msg ? "?text=" + encodeURIComponent(msg) : "");
+    $("waOut").textContent = waLink;
+    var open = $("waOpen");
+    open.href = waLink; open.style.display = "inline-flex";
+    if(typeof QRCode !== "undefined"){
+      box.innerHTML = "";
+      new QRCode(box, {text:waLink, width:256, height:256, correctLevel:QRCode.CorrectLevel.M});
+      $("waQrDl").disabled = false;
+    }
+  }
+  ["waPhone","waMsg"].forEach(function(id){ $(id).addEventListener("input", buildWa); });
+  $("waCopy").addEventListener("click", function(){
+    if(!waLink){ toast("پہلے درست نمبر لکھیں"); return; }
+    copyText(waLink, "واٹس ایپ لنک کاپی ہو گیا");
+  });
+  $("waQrDl").addEventListener("click", function(){
+    var cv = $("waQrBox").querySelector("canvas");
+    if(cv) cv.toBlob(function(b){ download(b, "whatsapp-qr.png"); }, "image/png");
+  });
+
+  /* ---------- age ---------- */
+  var UR_DAYS = ["اتوار","پیر","منگل","بدھ","جمعرات","جمعہ","ہفتہ"];
+  $("ageDob").addEventListener("change", function(){
+    if(!this.value) return;
+    var dob = new Date(this.value + "T00:00:00");
+    var now = new Date(); now.setHours(0,0,0,0);
+    if(dob > now){ $("ageResult").innerHTML = "<p class='err'>تاریخِ پیدائش آج سے پہلے کی ہونی چاہیے۔</p>"; return; }
+    var years = now.getFullYear() - dob.getFullYear();
+    var months = now.getMonth() - dob.getMonth();
+    var days = now.getDate() - dob.getDate();
+    if(days < 0){
+      months--;
+      days += new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+    }
+    if(months < 0){ years--; months += 12; }
+    var totalDays = Math.floor((now - dob) / 86400000);
+    var next = new Date(now.getFullYear(), dob.getMonth(), dob.getDate());
+    if(next < now) next = new Date(now.getFullYear()+1, dob.getMonth(), dob.getDate());
+    var toNext = Math.round((next - now) / 86400000);
+    $("ageResult").innerHTML =
+      "<p class='muted small'>آپ کی عمر</p>" +
+      "<div class='big'><span class='ltr'>" + years + "</span> سال <span class='ltr'>" + months + "</span> مہینے <span class='ltr'>" + days + "</span> دن</div>" +
+      "<div class='stat-grid'>" +
+      "<div class='stat'><b class='ltr'>" + fmt(totalDays) + "</b><span>کل دن</span></div>" +
+      "<div class='stat'><b class='ltr'>" + fmt(Math.floor(totalDays/7)) + "</b><span>کل ہفتے</span></div>" +
+      "<div class='stat'><b class='ltr'>" + toNext + "</b><span>اگلی سالگرہ میں دن</span></div>" +
+      "</div>" +
+      "<p class='small muted' style='margin-top:10px'>پیدائش کا دن: " + UR_DAYS[dob.getDay()] + "</p>";
+  });
+
+  /* ---------- zakat ---------- */
+  function calcZakat(){
+    var get = function(id){ return Math.max(0, parseFloat($(id).value) || 0); };
+    var assets = get("zakCash") + get("zakGold") + get("zakSilver") + get("zakGoods") + get("zakRecv");
+    var net = Math.max(0, assets - get("zakDebt"));
+    var zakat = net * 0.025;
+    $("zakResult").innerHTML =
+      "<p class='muted small'>واجب الادا زکوٰۃ (ڈھائی فیصد)</p>" +
+      "<div class='big'><span class='ltr'>" + fmt(zakat) + "</span> روپے</div>" +
+      "<div class='rows' style='margin-top:8px'>" +
+      "<div class='r'><span>کل مال</span><b><span class='ltr'>" + fmt(assets) + "</span> روپے</b></div>" +
+      "<div class='r'><span>قرض منہا کرنے کے بعد</span><b><span class='ltr'>" + fmt(net) + "</span> روپے</b></div></div>" +
+      (net === 0 ? "<p class='muted small' style='margin-top:8px'>اوپر اپنے مال کی قیمت لکھیں، حساب خود ہو جائے گا۔</p>" : "");
+  }
+  document.querySelectorAll(".zak-in").forEach(function(inp){ inp.addEventListener("input", calcZakat); });
+  calcZakat();
+
+  /* ---------- percent & profit ---------- */
+  function calcPercent(){
+    var price = Math.max(0, parseFloat($("pctPrice").value) || 0);
+    var pct = Math.max(0, parseFloat($("pctVal").value) || 0);
+    var amount = price * pct / 100;
+    $("pctResult").innerHTML =
+      "<div class='rows'>" +
+      "<div class='r'><span><span class='ltr'>" + pct + "%</span> کی رقم</span><b><span class='ltr'>" + fmt(amount) + "</span> روپے</b></div>" +
+      "<div class='r'><span>رعایت کے بعد قیمت</span><b><span class='ltr'>" + fmt(Math.max(0, price-amount)) + "</span> روپے</b></div>" +
+      "<div class='r'><span>اضافے کے بعد قیمت</span><b><span class='ltr'>" + fmt(price+amount) + "</span> روپے</b></div></div>";
+    var buy = Math.max(0, parseFloat($("prfBuy").value) || 0);
+    var sell = Math.max(0, parseFloat($("prfSell").value) || 0);
+    var profit = sell - buy;
+    var profitPct = buy > 0 ? (profit / buy * 100) : 0;
+    $("prfResult").innerHTML =
+      "<p class='muted small'>" + (profit >= 0 ? "منافع" : "نقصان") + "</p>" +
+      "<div class='big'><span class='ltr'>" + fmt(Math.abs(profit)) + "</span> روپے</div>" +
+      "<div class='rows' style='margin-top:8px'>" +
+      "<div class='r'><span>خرید قیمت پر فیصد</span><b class='ltr'>" + profitPct.toFixed(1) + "%</b></div></div>";
+  }
+  ["pctPrice","pctVal","prfBuy","prfSell"].forEach(function(id){ $(id).addEventListener("input", calcPercent); });
+  calcPercent();
+
+  /* ---------- unit converter ---------- */
+  var UNITS = {
+    area: [
+      {id:"sqft", label:"مربع فٹ", f:1},
+      {id:"marla", label:"مرلہ", f:272.25},
+      {id:"kanal", label:"کنال", f:5445},
+      {id:"acre", label:"ایکڑ", f:43560},
+      {id:"sqyd", label:"مربع گز", f:9},
+      {id:"sqm", label:"مربع میٹر", f:10.7639}
+    ],
+    weight: [
+      {id:"kg", label:"کلوگرام", f:1},
+      {id:"g", label:"گرام", f:0.001},
+      {id:"maund", label:"من", f:40},
+      {id:"tola", label:"تولہ", f:0.0116638},
+      {id:"lb", label:"پاؤنڈ", f:0.453592}
+    ],
+    length: [
+      {id:"km", label:"کلومیٹر", f:1000},
+      {id:"m", label:"میٹر", f:1},
+      {id:"mile", label:"میل", f:1609.34},
+      {id:"ft", label:"فٹ", f:0.3048},
+      {id:"inch", label:"انچ", f:0.0254},
+      {id:"yd", label:"گز", f:0.9144}
+    ],
+    temp: [
+      {id:"c", label:"سیلسیس (°C)", f:1},
+      {id:"f", label:"فارن ہائیٹ (°F)", f:1}
+    ]
+  };
+  function fillUnits(){
+    var list = UNITS[$("unitCat").value];
+    var mk = function(sel, pick){
+      sel.innerHTML = "";
+      list.forEach(function(u, i){
+        var o = document.createElement("option");
+        o.value = u.id; o.textContent = u.label;
+        if(i === pick) o.selected = true;
+        sel.appendChild(o);
+      });
+    };
+    mk($("unitFrom"), 1 < list.length ? 1 : 0);
+    mk($("unitTo"), 0);
+    calcUnit();
+  }
+  function calcUnit(){
+    var cat = $("unitCat").value;
+    var list = UNITS[cat];
+    var from = list.filter(function(u){ return u.id === $("unitFrom").value; })[0];
+    var to = list.filter(function(u){ return u.id === $("unitTo").value; })[0];
+    var val = parseFloat($("unitVal").value);
+    if(!from || !to || isNaN(val)){
+      $("unitResult").innerHTML = "<p class='muted'>مقدار لکھیں، نتیجہ یہاں آئے گا۔</p>";
+      return;
+    }
+    var out;
+    if(cat === "temp"){
+      if(from.id === to.id) out = val;
+      else if(from.id === "c") out = val * 9/5 + 32;
+      else out = (val - 32) * 5/9;
+    } else {
+      out = val * from.f / to.f;
+    }
+    var shown = Math.abs(out) >= 1000
+      ? out.toLocaleString("en-IN", {maximumFractionDigits:2})
+      : String(Math.round(out * 10000) / 10000);
+    $("unitResult").innerHTML =
+      "<p class='muted small'>نتیجہ</p>" +
+      "<div class='big'><span class='ltr'>" + shown + "</span> " + to.label + "</div>" +
+      "<p class='muted' style='margin-top:6px'><span class='ltr'>" + val + "</span> " + from.label +
+      " برابر ہے <span class='ltr'>" + shown + "</span> " + to.label + " کے۔</p>";
+  }
+  $("unitCat").addEventListener("change", fillUnits);
+  ["unitVal","unitFrom","unitTo"].forEach(function(id){
+    $(id).addEventListener("input", calcUnit);
+    $(id).addEventListener("change", calcUnit);
+  });
+  $("unitSwap").addEventListener("click", function(){
+    var a = $("unitFrom").value;
+    $("unitFrom").value = $("unitTo").value;
+    $("unitTo").value = a;
+    calcUnit();
+  });
+  fillUnits();
+
+  /* ---------- date calculator ---------- */
+  function fmtDateUr(d){
+    return String(d.getDate()).padStart(2,"0") + "-" +
+      String(d.getMonth()+1).padStart(2,"0") + "-" + d.getFullYear() +
+      " (" + UR_DAYS[d.getDay()] + ")";
+  }
+  function calcDates(){
+    var aVal = $("dateA").value, bVal = $("dateB").value;
+    if(aVal && bVal){
+      var a = new Date(aVal + "T00:00:00"), b = new Date(bVal + "T00:00:00");
+      var diff = Math.round((b - a) / 86400000);
+      var abs = Math.abs(diff);
+      $("dateDiff").innerHTML =
+        "<p class='muted small'>دونوں تاریخوں کا فرق</p>" +
+        "<div class='big'><span class='ltr'>" + fmt(abs) + "</span> دن</div>" +
+        "<div class='rows' style='margin-top:8px'>" +
+        "<div class='r'><span>ہفتے</span><b class='ltr'>" + Math.floor(abs/7) + " ہفتے " + (abs%7) + " دن</b></div>" +
+        "<div class='r'><span>تقریباً مہینے</span><b class='ltr'>" + (abs/30.44).toFixed(1) + "</b></div></div>" +
+        (diff < 0 ? "<p class='muted small' style='margin-top:8px'>دوسری تاریخ پہلی سے پہلے کی ہے۔</p>" : "");
+    }
+    if(aVal){
+      var base = new Date(aVal + "T00:00:00");
+      var add = parseInt($("dateAdd").value, 10) || 0;
+      var out = new Date(base.getTime() + add * 86400000);
+      $("dateAddOut").innerHTML =
+        "<p class='muted small'>" + (add >= 0 ? add + " دن بعد" : Math.abs(add) + " دن پہلے") + "</p>" +
+        "<div class='big' style='font-size:1.3rem'><span class='ltr'>" + fmtDateUr(out) + "</span></div>";
+    }
+  }
+  ["dateA","dateB","dateAdd"].forEach(function(id){
+    $(id).addEventListener("change", calcDates);
+    $(id).addEventListener("input", calcDates);
+  });
+  (function(){
+    var t = new Date();
+    var iso = t.getFullYear() + "-" + String(t.getMonth()+1).padStart(2,"0") + "-" + String(t.getDate()).padStart(2,"0");
+    $("dateA").value = iso;
+    calcDates();
+  })();
+
+  /* ---------- lesson prompt copy ---------- */
+  document.querySelectorAll("[data-copy]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var text = btn.parentElement.querySelector(".prompt-text").textContent.trim();
+      copyText(text, "پرامپٹ کاپی ہو گیا");
+    });
+  });
+
+  /* ---------- prompt library ---------- */
+  var PROMPTS = [
+    {cat:"business", catUr:"کاروبار", title:"دکان کا فیس بک اشتہار",
+     text:"میری موبائل دکان کے لیے فیس بک اشتہار لکھو۔ اردو میں ہو، تین سطروں کا ہو، آسان اقساط کا ذکر ہو اور آخر میں رابطے کی دعوت ہو۔ انداز دوستانہ اور پرکشش رکھو۔"},
+    {cat:"business", catUr:"کاروبار", title:"گاہک کو شائستہ جواب",
+     text:"گاہک نے قیمت زیادہ ہونے کی شکایت کی ہے۔ واٹس ایپ پر بھیجنے کے لیے شائستہ اردو جواب لکھو جس میں معذرت، معیار کی وضاحت اور مناسب رعایت کی پیشکش ہو۔"},
+    {cat:"business", catUr:"کاروبار", title:"سات دن کا کنٹینٹ پلان",
+     text:"میری دکان کے فیس بک پیج کے لیے سات دن کا کنٹینٹ پلان بناؤ۔ ہر دن کے لیے پوسٹ کا موضوع، دلچسپ عنوان اور دو سطروں کا متن اردو میں دو۔"},
+    {cat:"job", catUr:"نوکری", title:"پیشہ ورانہ CV",
+     text:"میرے لیے پیشہ ورانہ CV بناؤ۔ میری تعلیم، تجربہ اور مہارتیں میں نیچے لکھ رہا ہوں۔ CV ایک صفحے کا ہو اور انگریزی میں ہو، ساتھ اردو میں مختصر وضاحت بھی دو۔"},
+    {cat:"job", catUr:"نوکری", title:"انٹرویو کی مشق",
+     text:"مجھے نوکری کے انٹرویو کی تیاری کراؤ۔ تم انٹرویو لینے والے بنو، ایک ایک کر کے سوال پوچھو، اور میرے ہر جواب پر بتاؤ کہ اسے کیسے بہتر کیا جا سکتا ہے۔"},
+    {cat:"job", catUr:"نوکری", title:"درخواست لکھیں",
+     text:"مجھے چھٹی کی درخواست لکھ کر دو۔ اردو میں، رسمی انداز میں، وجہ گھریلو مصروفیت ہے اور چھٹی تین دن کی چاہیے۔ تاریخ اور نام کی جگہ خالی چھوڑ دو۔"},
+    {cat:"study", catUr:"تعلیم", title:"مشکل سوال آسان الفاظ میں",
+     text:"یہ سوال میرے بچے کو سمجھ نہیں آ رہا۔ اسے آسان اردو میں، روزمرہ کی مثال دے کر سمجھاؤ جیسے دس سال کے بچے کو سمجھایا جاتا ہے۔"},
+    {cat:"study", catUr:"تعلیم", title:"امتحان کی تیاری کا منصوبہ",
+     text:"میرا امتحان دو ہفتے بعد ہے۔ مضامین یہ ہیں: اردو، انگریزی، ریاضی، اسلامیات۔ روزانہ تین گھنٹے پڑھ سکتا ہوں۔ دن وار مطالعے کا منصوبہ بناؤ۔"},
+    {cat:"study", catUr:"تعلیم", title:"انگریزی سیکھیں",
+     text:"مجھے روزمرہ استعمال کے دس انگریزی جملے سکھاؤ۔ ہر جملے کے ساتھ اردو مطلب اور تلفظ بھی لکھو۔ آخر میں میرا چھوٹا سا ٹیسٹ بھی لو۔"},
+    {cat:"daily", catUr:"روزمرہ", title:"سرکاری ای میل",
+     text:"مجھے ایک پیشہ ورانہ ای میل لکھ کر دو۔ موضوع یہ ہے کہ میری درخواست پر ابھی تک جواب نہیں آیا اور میں نرمی سے یاد دہانی کرانا چاہتا ہوں۔ ای میل انگریزی میں ہو۔"},
+    {cat:"daily", catUr:"روزمرہ", title:"کھانے کی ترکیب",
+     text:"گھر میں آلو، پیاز، ٹماٹر اور دہی موجود ہے۔ ان سے بننے والی آسان اور مزیدار ترکیب بتاؤ، مرحلہ وار اردو میں، وقت اور مقدار کے ساتھ۔"},
+    {cat:"daily", catUr:"روزمرہ", title:"سفر کا منصوبہ",
+     text:"میں خاندان کے ساتھ دو دن کے لیے مری جانا چاہتا ہوں۔ بجٹ درمیانہ ہے۔ رہائش، کھانا اور دیکھنے کی جگہوں کا دن وار منصوبہ اردو میں بناؤ۔"},
+    {cat:"business", catUr:"کاروبار", title:"قیمت کی فہرست بنائیں",
+     text:"میری دکان کی چیزوں کی قیمت کی فہرست خوبصورت انداز میں ترتیب دو۔ میں چیزوں کے نام اور قیمتیں لکھ رہا ہوں۔ فہرست واٹس ایپ پر بھیجنے کے قابل ہو اور اردو میں ہو۔"},
+    {cat:"business", catUr:"کاروبار", title:"ادھار کی یاد دہانی",
+     text:"گاہک کے ذمے پندرہ ہزار روپے باقی ہیں اور ایک مہینہ ہو گیا ہے۔ واٹس ایپ کے لیے نرم اور شائستہ یاد دہانی کا پیغام اردو میں لکھو جس سے تعلق بھی خراب نہ ہو اور ادائیگی بھی ہو جائے۔"},
+    {cat:"job", catUr:"نوکری", title:"تنخواہ پر بات چیت",
+     text:"مجھے نوکری کی پیشکش ہوئی ہے مگر تنخواہ کم لگ رہی ہے۔ مجھے بتاؤ کہ شائستگی سے زیادہ تنخواہ کی بات کیسے کروں، اور تین جملے بھی لکھ کر دو جو میں کہہ سکوں۔"},
+    {cat:"study", catUr:"تعلیم", title:"سبق کا خلاصہ",
+     text:"اس لمبے سبق کا آسان اردو میں خلاصہ بناؤ۔ اہم نکات الگ الگ لکھو اور آخر میں پانچ سوالات بھی دو تاکہ میں اپنی تیاری جانچ سکوں۔"},
+    {cat:"daily", catUr:"روزمرہ", title:"مشکل انگریزی آسان کریں",
+     text:"یہ انگریزی خط مجھے سمجھ نہیں آ رہا۔ اس کا آسان اردو میں مطلب بتاؤ اور یہ بھی بتاؤ کہ مجھے اب کیا کرنا ہے اور کب تک کرنا ہے۔"},
+    {cat:"daily", catUr:"روزمرہ", title:"گھر کا بجٹ",
+     text:"میری ماہانہ آمدن ساٹھ ہزار روپے ہے۔ کرایہ، راشن، بجلی، بچوں کی فیس اور بچت سمیت گھر کا مناسب بجٹ بنا کر دو، اردو میں، آسان جدول کی صورت میں۔"}
+  ];
+  function renderPrompts(cat){
+    var grid = $("promptGrid");
+    grid.innerHTML = "";
+    PROMPTS.filter(function(p){ return cat === "all" || p.cat === cat; }).forEach(function(p){
+      var card = document.createElement("div");
+      card.className = "prompt-card";
+      var c = document.createElement("span"); c.className = "cat"; c.textContent = p.catUr;
+      var h = document.createElement("h3"); h.textContent = p.title;
+      var body = document.createElement("p"); body.textContent = p.text;
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "copy-btn"; btn.textContent = "پرامپٹ کاپی کریں";
+      btn.addEventListener("click", function(){ copyText(p.text, "پرامپٹ کاپی ہو گیا"); });
+      card.appendChild(c); card.appendChild(h); card.appendChild(body); card.appendChild(btn);
+      grid.appendChild(card);
+    });
+  }
+  $("promptChips").addEventListener("click", function(e){
+    var b = e.target.closest(".chip"); if(!b) return;
+    document.querySelectorAll(".chip").forEach(function(ch){ ch.classList.remove("sel"); });
+    b.classList.add("sel");
+    renderPrompts(b.dataset.cat);
+  });
+  renderPrompts("all");
+})();
+</script>
+</body>
+</html>
